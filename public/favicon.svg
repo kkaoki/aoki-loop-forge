@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Aoki Labs Logo Preview</title>
+  <rect width="512" height="512" fill="#ffffff"/>
+  <g fill="#000000">
+    <path d="M160 188H237V163H273V188H352V221H273V342H238V221H160Z"/>
+    <path d="M208 227L233 247L184 341L161 312Z"/>
+    <path d="M303 228L350 311L327 341L278 248L280 245Z"/>
+  </g>
+</svg>
