@@ -27,10 +27,10 @@ function Homepage() {
     <main className="mx-auto max-w-[1600px] overflow-hidden border-x border-border">
       <section className="grid min-h-[calc(100vh-5rem)] border-b border-border lg:grid-cols-[1.08fr_.92fr]">
         <div className="flex flex-col justify-between border-b border-border p-5 md:p-8 lg:border-b-0 lg:border-r">
-          <div className="flex justify-between font-mono text-[9px] font-semibold text-muted-foreground"><span>REPETITION / 001</span><span>INPUT ACTIVE</span></div>
+          <div className="flex justify-between gap-3 font-mono text-[8px] font-semibold text-muted-foreground sm:text-[9px]"><span>REPETITION / 001</span><span className="text-right">INPUT ACTIVE</span></div>
           <div className="py-16 lg:py-24">
             <p className="font-mono text-[10px] font-semibold uppercase text-cobalt">Private automation systems / Aoki Labs</p>
-            <h1 className="signal-in mt-8 max-w-5xl font-display text-[clamp(4rem,9.5vw,9.5rem)] font-semibold uppercase leading-[0.82]">Repetition is a <span className="text-coral">systems</span> problem.</h1>
+            <h1 className="signal-in mt-8 max-w-5xl font-display text-[clamp(3.15rem,9.5vw,9.5rem)] font-semibold uppercase leading-[0.82]">Repetition is a <span className="text-coral">systems</span> problem.</h1>
             <p className="mt-10 max-w-xl text-lg leading-relaxed md:text-xl">We engineer private automation for the work your team should never have to repeat.</p>
           </div>
           <div className="flex items-center justify-between border-t border-border pt-5 font-mono text-[9px]"><span>SCROLL TO TRACE THE LOOP</span><span>↓ 07 STATES</span></div>
