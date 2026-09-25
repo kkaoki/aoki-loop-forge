@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageShell } from "../components/page-shell";
+import { Button } from "../components/ui/button";
 
 const architecture = [
   { name: "Customer Data", label: "SOURCE / 01", detail: "Information remains inside the environment and services you approve.", status: "CUSTOMER CONTROLLED" },
@@ -31,11 +32,11 @@ function Security() {
       <div className="relative grid md:grid-cols-4">
         <div className="flow-track absolute left-[12.5%] right-[12.5%] top-[72px] hidden h-px bg-foreground/25 md:block"><span /></div>
         {architecture.map((node, index) => (
-          <button key={node.name} type="button" onClick={() => setActive(index)} aria-pressed={active === index} className={`group relative min-h-52 border-b border-border p-5 text-left transition-colors md:border-b-0 md:border-r ${active === index ? "bg-jade" : "bg-background hover:bg-apricot"}`}>
+          <Button key={node.name} type="button" variant="ghost" onClick={() => setActive(index)} aria-pressed={active === index} className={`group relative block h-auto min-h-52 whitespace-normal rounded-none border-b border-border p-5 text-left shadow-none transition-colors md:border-b-0 md:border-r ${active === index ? "bg-jade" : "bg-background hover:bg-apricot hover:text-foreground"}`}>
             <span className={`relative z-10 block size-5 border border-foreground ${active >= index ? "bg-coral" : "bg-background"}`} />
             <span className="mt-12 block font-mono text-[8px] font-semibold">{node.label}</span>
             <span className="mt-4 block font-display text-xl font-semibold uppercase leading-tight">{node.name}</span>
-          </button>
+          </Button>
         ))}
       </div>
       <div className="grid border-t border-border bg-foreground text-primary-foreground md:grid-cols-[.7fr_1.3fr]">
