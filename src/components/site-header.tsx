@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { AokiMark } from "./aoki-mark";
+import logoAsset from "../assets/aoki-labs-logo.svg.asset.json";
 
 const links = [
   { label: "METHOD", to: "/how-it-works" as const },
@@ -13,7 +13,7 @@ export function SiteHeader() {
     <header className="relative z-20 border-b border-border bg-background">
       <div className="mx-auto grid min-h-20 max-w-[1600px] grid-cols-[1fr_auto] items-center px-5 md:grid-cols-[minmax(190px,1fr)_auto_minmax(190px,1fr)] md:px-8">
         <Link to="/" aria-label="Aoki Labs home" className="flex w-fit items-center gap-3 text-foreground">
-          <AokiMark />
+          <img src={logoAsset.url} alt="" className="size-9 mix-blend-multiply" />
           <span className="font-display text-lg font-semibold uppercase tracking-normal">Aoki Labs</span>
         </Link>
 
