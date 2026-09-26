@@ -4,4 +4,4 @@
 - [x] Expand the eight-part services breakdown
 - [x] Expand the 01–08 delivery method
 - [x] Build shared reconnecting missing-page experience
-- [ ] Verify desktop, mobile, routes, and metadata
+- [x] Verify desktop, mobile, routes, and metadata
