@@ -35,7 +35,7 @@ function Complaints() {
   const [issueType, setIssueType] = useState("");
   const [description, setDescription] = useState("");
   const [attachment, setAttachment] = useState<File | undefined>(undefined);
-  const [errors, setErrors] = useState<{ issueType?: string; description?: string; attachment?: string }>({});
+  const [errors, setErrors] = useState<{ issueType?: string | undefined; description?: string | undefined; attachment?: string | undefined }>({});
   const fileInput = useRef<HTMLInputElement>(null);
   const machine = useSubmissionMachine();
   const busy = machine.state === "VALIDATING" || machine.state === "SUBMITTING";
