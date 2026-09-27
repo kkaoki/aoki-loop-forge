@@ -35,7 +35,8 @@ function Security() {
   const selected = architecture[active] ?? architecture[0];
 
   return <PageShell index="09" eyebrow="Privacy / Control architecture" title="Control is the feature." intro="Privacy is not a claim added after the build. It is the shape of the system: deliberate boundaries, minimum access, traceable movement, and customer ownership." accent="jade">
-    <div className="mt-16 border border-border">
+    <LegalDocument documentId="AOKI-POL-SECURITY" sections={sections}>
+    <div className="border-b border-border">
       <div className="flex items-center justify-between border-b border-border p-4 font-mono text-[9px] font-semibold"><span>ARCHITECTURE / LIVE TRACE</span><span>ACCESS / MINIMISED</span></div>
       <div className="relative grid md:grid-cols-4">
         <div className="flow-track absolute left-[12.5%] right-[12.5%] top-[72px] hidden h-px bg-foreground/25 md:block"><span /></div>
