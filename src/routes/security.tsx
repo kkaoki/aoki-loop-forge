@@ -1,7 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { LegalDocument, type LegalSection } from "../components/legal-document";
 import { PageShell } from "../components/page-shell";
 import { Button } from "../components/ui/button";
+
+const sections: LegalSection[] = [
+  { id: "principles", number: "01", title: "Operating principles", content: <p>Systems are designed around least privilege, traceable actions, deliberate access, and practical handover. Permission is explicit, scoped, and revocable; movement of data is purpose-bound; failure is visible, contained, and recoverable.</p> },
+  { id: "architecture", number: "02", title: "Control architecture", content: <p>The interactive trace below shows the shape every engagement takes: customer data passes a permission gate, receives minimum required access, and produces customer-owned output. Select any node to inspect its status.</p> },
+  { id: "handoff", number: "03", title: "Handoff and ownership", content: <p>On completion, results, documentation, credentials, and operating control return to your team. We retain no standing access to customer systems after the agreed support window closes.</p> },
+  { id: "reporting", number: "04", title: "Reporting a concern", content: <p>Security or privacy concerns can be raised through the <a href="/complaints" className="underline underline-offset-4">complaints channel</a> or by writing to <a href="mailto:security@aoki-labs.com" className="underline underline-offset-4">security@aoki-labs.com</a>. Verified reports receive a response within a reasonable window.</p> },
+];
 
 const architecture = [
   { name: "Customer Data", label: "SOURCE / 01", detail: "Information remains inside the environment and services you approve.", status: "CUSTOMER CONTROLLED" },
@@ -27,7 +35,8 @@ function Security() {
   const selected = architecture[active] ?? architecture[0];
 
   return <PageShell index="09" eyebrow="Privacy / Control architecture" title="Control is the feature." intro="Privacy is not a claim added after the build. It is the shape of the system: deliberate boundaries, minimum access, traceable movement, and customer ownership." accent="jade">
-    <div className="mt-16 border border-border">
+    <LegalDocument documentId="AOKI-POL-SECURITY" sections={sections}>
+    <div className="border-b border-border">
       <div className="flex items-center justify-between border-b border-border p-4 font-mono text-[9px] font-semibold"><span>ARCHITECTURE / LIVE TRACE</span><span>ACCESS / MINIMISED</span></div>
       <div className="relative grid md:grid-cols-4">
         <div className="flow-track absolute left-[12.5%] right-[12.5%] top-[72px] hidden h-px bg-foreground/25 md:block"><span /></div>
@@ -44,8 +53,9 @@ function Security() {
         <p className="p-5 text-lg leading-relaxed md:p-7">{selected?.detail}</p>
       </div>
     </div>
-    <div className="mt-16 grid border-l border-t border-border sm:grid-cols-2">
-      {[{ label: "PERMISSION", value: "Explicit, scoped, revocable" }, { label: "MOVEMENT", value: "Purpose-bound and traceable" }, { label: "FAILURE", value: "Visible, contained, recoverable" }, { label: "HANDOFF", value: "Credentials and control transferred" }].map(item => <div key={item.label} className="min-h-36 border-b border-r border-border p-5"><p className="font-mono text-[9px] text-muted-foreground">{item.label}</p><p className="mt-9 font-display text-xl font-semibold uppercase">{item.value}</p></div>)}
+    <div className="grid border-b border-border sm:grid-cols-2">
+      {[{ label: "PERMISSION", value: "Explicit, scoped, revocable" }, { label: "MOVEMENT", value: "Purpose-bound and traceable" }, { label: "FAILURE", value: "Visible, contained, recoverable" }, { label: "HANDOFF", value: "Credentials and control transferred" }].map(item => <div key={item.label} className="min-h-36 border-r border-border p-5 last:border-r-0 sm:[&:nth-child(-n+2)]:border-b"><p className="font-mono text-[9px] text-muted-foreground">{item.label}</p><p className="mt-9 font-display text-xl font-semibold uppercase">{item.value}</p></div>)}
     </div>
+    </LegalDocument>
   </PageShell>;
 }
