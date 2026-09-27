@@ -1,7 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { LegalDocument, type LegalSection } from "../components/legal-document";
 import { PageShell } from "../components/page-shell";
 import { Button } from "../components/ui/button";
+
+const sections: LegalSection[] = [
+  { id: "principles", number: "01", title: "Operating principles", content: <p>Systems are designed around least privilege, traceable actions, deliberate access, and practical handover. Permission is explicit, scoped, and revocable; movement of data is purpose-bound; failure is visible, contained, and recoverable.</p> },
+  { id: "architecture", number: "02", title: "Control architecture", content: <p>The interactive trace below shows the shape every engagement takes: customer data passes a permission gate, receives minimum required access, and produces customer-owned output. Select any node to inspect its status.</p> },
+  { id: "handoff", number: "03", title: "Handoff and ownership", content: <p>On completion, results, documentation, credentials, and operating control return to your team. We retain no standing access to customer systems after the agreed support window closes.</p> },
+  { id: "reporting", number: "04", title: "Reporting a concern", content: <p>Security or privacy concerns can be raised through the <a href="/complaints" className="underline underline-offset-4">complaints channel</a> or by writing to <a href="mailto:security@aoki-labs.com" className="underline underline-offset-4">security@aoki-labs.com</a>. Verified reports receive a response within a reasonable window.</p> },
+];
 
 const architecture = [
   { name: "Customer Data", label: "SOURCE / 01", detail: "Information remains inside the environment and services you approve.", status: "CUSTOMER CONTROLLED" },
