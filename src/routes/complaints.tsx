@@ -65,7 +65,7 @@ function Complaints() {
     setErrors({});
     machine.submitting();
     try {
-      await submitComplaint({ issueType: result.data.issueType, description: result.data.description, attachment });
+      await submitComplaint({ issueType: result.data!.issueType, description: result.data!.description, attachment });
       machine.success("REPORT RECEIVED");
       setIssueType("");
       setDescription("");
