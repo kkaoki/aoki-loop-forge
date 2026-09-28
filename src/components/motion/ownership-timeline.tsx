@@ -35,7 +35,7 @@ export function OwnershipTimeline() {
               <div key={milestone} className="relative flex min-h-56 flex-col items-center justify-center">
                 <motion.div
                   className="core-node relative z-10 flex size-16 items-center justify-center border border-primary-foreground bg-cobalt font-mono text-[9px] md:size-24"
-                  animate={reduceMotion ? undefined : { scale: [1, 1.04, 1] }}
+                  {...(!reduceMotion ? { animate: { scale: [1, 1.04, 1] } } : {})}
                   transition={{ duration: 2.4, delay: index * 0.22, repeat: Infinity, ease: "easeInOut" }}
                 >
                   CORE {index + 1}
