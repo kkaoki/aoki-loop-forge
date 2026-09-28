@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "../components/page-shell";
+import { OwnershipTimeline } from "../components/motion/ownership-timeline";
 
 const process = [
   { stage: "Discover", day: "01", action: "Name the repetition, risk, and result worth changing.", artifact: "PROBLEM FRAME" },
@@ -27,9 +28,11 @@ function Method() {
         </div>
       </div>
 
+      <OwnershipTimeline />
+
       <ol className="mt-10 border-l border-t border-border">
         {process.map((item, index) => (
-          <li key={item.stage} className="group grid border-b border-r border-border transition-colors hover:bg-apricot md:grid-cols-[100px_.8fr_1.3fr_.8fr]">
+          <li key={item.stage} className="premium-glow group grid border-b border-r border-border transition-colors hover:bg-apricot md:grid-cols-[100px_.8fr_1.3fr_.8fr]">
             <div className="border-b border-border p-5 md:border-b-0 md:border-r"><span className="font-mono text-[10px] font-semibold">0{index + 1}</span></div>
             <div className="border-b border-border p-5 md:border-b-0 md:border-r"><h2 className="font-display text-2xl font-semibold uppercase md:text-3xl">{item.stage}</h2></div>
             <div className="border-b border-border p-5 md:border-b-0 md:border-r"><p className="max-w-md text-sm leading-relaxed">{item.action}</p></div>

@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import logoAsset from "../assets/aoki-labs-logo.svg.asset.json";
+import { MagneticCta } from "./motion/magnetic-cta";
 
 const links = [
   { label: "METHOD", to: "/how-it-works" as const },
@@ -30,12 +31,11 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <Link
-          to="/contact"
-          className="justify-self-end border-b border-coral pb-1 font-mono text-[10px] font-bold text-foreground transition-colors hover:text-coral md:text-[11px]"
-        >
-          SHOW US THE LOOP ↗
-        </Link>
+        <div className="justify-self-end">
+          <MagneticCta className="border-b border-coral pb-1 font-mono text-[10px] font-bold text-foreground transition-colors hover:text-coral md:text-[11px]">
+            SHOW US THE LOOP ↗
+          </MagneticCta>
+        </div>
 
         <nav aria-label="Mobile navigation" className="col-span-2 flex gap-5 overflow-x-auto border-t border-border py-3 md:hidden">
           {links.map((link) => (
