@@ -11,4 +11,3 @@
 
 - Use separate TanStack routes with shared editorial shell components for Aoki Labs pages, so metadata and navigation remain consistent.
 - Reuse `SystemNotFound` for both the `/404` route and the root router fallback so direct and unknown missing paths share one branded recovery experience.
-- Centralize site motion in shared Motion components so route transitions, reduced-motion behavior, and transformation narratives remain consistent.
