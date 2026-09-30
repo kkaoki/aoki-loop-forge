@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
+import { MagneticCta } from "../components/motion/magnetic-cta";
 import { PageShell } from "../components/page-shell";
 
 const services = [
@@ -20,7 +21,7 @@ function Services() {
     <PageShell index="02" eyebrow="Systems / 01—08" title="Work that runs itself." intro="We engineer the operating layer between repetitive work and human judgement. Every system is private, observable, and built for your team to own." accent="jade">
       <div className="mt-16 border-l border-t border-border">
         {services.map((service, index) => (
-          <article key={service.title} className="group grid min-h-48 border-b border-r border-border transition-colors hover:bg-jade md:grid-cols-[90px_1fr_1fr]">
+          <article key={service.title} className="premium-glow group grid min-h-48 border-b border-r border-border transition-colors hover:bg-jade md:grid-cols-[90px_1fr_1fr]">
             <div className="flex items-start justify-between border-b border-border p-5 md:border-b-0 md:border-r">
               <span className="font-mono text-[10px] font-semibold">{String(index + 1).padStart(2, "0")}</span>
               <span className="font-mono text-[9px] transition-transform group-hover:rotate-45 md:hidden">↗</span>
@@ -38,7 +39,7 @@ function Services() {
       </div>
       <div className="mt-16 flex flex-col justify-between gap-8 border-t border-border pt-8 md:flex-row md:items-end">
         <p className="max-w-lg font-display text-3xl font-semibold uppercase md:text-5xl">The right system starts with the drag—not the software.</p>
-        <Link to="/contact" className="w-fit border-b-2 border-coral pb-2 font-mono text-[10px] font-bold">SHOW US THE LOOP ↗</Link>
+        <MagneticCta className="w-fit border-b-2 border-coral pb-2 font-mono text-[10px] font-bold">SHOW US THE LOOP ↗</MagneticCta>
       </div>
     </PageShell>
   );
