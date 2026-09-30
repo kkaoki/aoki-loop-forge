@@ -10,9 +10,9 @@
 
 ## Motion experience upgrade
 
-- [ ] Add the shared Framer Motion layout, route masks, and reduced-motion behavior
-- [ ] Build the cursor-reactive hero flow and scroll-driven task convergence
-- [ ] Turn the repeated-task stack into a scroll-controlled system stream
-- [ ] Build the Day 01–30 embedded-to-independent handoff timeline
-- [ ] Add magnetic primary CTAs and token-based border glows
-- [ ] Verify motion, cleanup, performance, desktop, mobile, and reduced motion
+- [x] Add the shared Framer Motion layout, route masks, and reduced-motion behavior
+- [x] Build the cursor-reactive hero flow and scroll-driven task convergence
+- [x] Turn the repeated-task stack into a scroll-controlled system stream
+- [x] Build the Day 01–30 embedded-to-independent handoff timeline
+- [x] Add magnetic primary CTAs and token-based border glows
+- [x] Verify motion, cleanup, performance, desktop, mobile, and reduced motion

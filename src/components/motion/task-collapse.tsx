@@ -8,7 +8,7 @@ function TaskCard({ task, index, progress }: { task: string; index: number; prog
   const rotate = useTransform(progress, [0, 1], [(index % 2 ? 1 : -1) * index * 0.5, 0]);
   const scale = useTransform(progress, [0, 1], [1 - index * 0.035, 0.74]);
   const opacity = useTransform(progress, [0, 0.84, 1], [1, 1, index === 0 ? 1 : 0]);
-  return <motion.div className="premium-glow absolute left-1/2 flex h-16 w-[min(90%,520px)] -translate-x-1/2 items-center justify-between border border-foreground bg-background px-5 shadow-[8px_8px_0_var(--apricot)]" style={{ y, x, rotate, scale, opacity, zIndex: 10 - index, willChange: "transform, opacity" }}><span className="font-mono text-[9px]">INPUT / 0{index + 1}</span><span className="font-display text-lg font-semibold uppercase">{task}</span></motion.div>;
+  return <motion.div className="premium-glow absolute inset-x-0 mx-auto flex h-16 w-[min(90%,520px)] items-center justify-between border border-foreground bg-background px-5 shadow-[8px_8px_0_var(--apricot)]" style={{ y, x, rotate, scale, opacity, zIndex: 10 - index, willChange: "transform, opacity" }}><span className="font-mono text-[9px]">INPUT / 0{index + 1}</span><span className="font-display text-lg font-semibold uppercase">{task}</span></motion.div>;
 }
 
 export function TaskCollapse({ tasks }: { tasks: string[] }) {
