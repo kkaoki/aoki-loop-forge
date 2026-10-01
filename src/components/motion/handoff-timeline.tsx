@@ -1,5 +1,6 @@
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { usePrefersReducedMotion } from "../../hooks/use-prefers-reduced-motion";
 
 const phases = [
   { day: "01", label: "DISCOVER" }, { day: "06", label: "REDUCE" },
@@ -8,7 +9,7 @@ const phases = [
 
 export function HandoffTimeline({ compact = false }: { compact?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 32%"] });
   const progress = useTransform(scrollYProgress, reduced ? [0, 1] : [0.05, 0.95], reduced ? [1, 1] : [0, 1]);
   const aokiX = useTransform(progress, [0, 0.72, 1], [0, 118, 170]);

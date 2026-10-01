@@ -1,5 +1,6 @@
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { useRef, type PointerEvent } from "react";
+import { usePrefersReducedMotion } from "../../hooks/use-prefers-reduced-motion";
 import logoAsset from "../../assets/aoki-labs-logo.svg.asset.json";
 
 const signals = ["EMAIL", "DATA", "DOCUMENT", "REPORT"];
@@ -33,7 +34,7 @@ function Signal({ index, pointerX, pointerY, progress }: { index: number; pointe
 
 export function HeroSystem() {
   const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const smoothX = useSpring(pointerX, { stiffness: 90, damping: 22 });
