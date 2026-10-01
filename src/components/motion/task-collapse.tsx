@@ -1,5 +1,6 @@
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { usePrefersReducedMotion } from "../../hooks/use-prefers-reduced-motion";
 
 function TaskCard({ task, index, progress }: { task: string; index: number; progress: ReturnType<typeof useTransform<number, number>> }) {
   const spreadY = index * 45;
@@ -13,7 +14,7 @@ function TaskCard({ task, index, progress }: { task: string; index: number; prog
 
 export function TaskCollapse({ tasks }: { tasks: string[] }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 86%", "end 30%"] });
   const progress = useTransform(scrollYProgress, reduced ? [0, 1] : [0.08, 0.92], reduced ? [0, 0] : [0, 1]);
   const streamScale = useTransform(progress, [0.76, 1], [0, 1]);

@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 import type { PointerEvent, ReactNode } from "react";
+import { usePrefersReducedMotion } from "../../hooks/use-prefers-reduced-motion";
 
 export function MagneticCta({ children, className = "" }: { children: ReactNode; className?: string }) {
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
   const x = useSpring(rawX, { stiffness: 280, damping: 24, mass: 0.45 });

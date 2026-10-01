@@ -1,12 +1,13 @@
-import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { usePrefersReducedMotion } from "../../hooks/use-prefers-reduced-motion";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export function MotionLayout({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
 
   return (
     <MotionConfig reducedMotion="user" transition={{ duration: 0.65, ease }}>
