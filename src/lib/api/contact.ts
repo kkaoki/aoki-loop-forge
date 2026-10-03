@@ -13,7 +13,8 @@ export async function submitContact(payload: ContactRequest): Promise<void> {
     body: JSON.stringify(payload),
   });
 
-  if (!response.ok) {
+  const isJson = response.headers.get("content-type")?.includes("application/json");
+  if (!response.ok || !isJson) {
     throw new Error("We couldn't send your request. Please try again or email hello@aoki-labs.com.");
   }
 }
