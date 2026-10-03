@@ -13,7 +13,6 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "../components/site-header";
 import { SystemNotFound } from "../components/system-not-found";
 import { CookieConsent } from "../components/cookie-consent";
-import { MotionLayout } from "../components/motion/route-transition";
 
 function NotFoundComponent() {
   return <SystemNotFound />;
@@ -103,7 +102,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <SiteHeader />
-      <MotionLayout><Outlet /></MotionLayout>
+      <Outlet />
       <CookieConsent />
     </QueryClientProvider>
   );
