@@ -1,7 +1,7 @@
 export type ComplaintRequest = {
   issueType: string;
   description: string;
-  attachment?: File;
+  attachment?: File | undefined;
 };
 
 export async function submitComplaint(payload: ComplaintRequest): Promise<void> {
@@ -16,7 +16,8 @@ export async function submitComplaint(payload: ComplaintRequest): Promise<void> 
     body,
   });
 
-  if (!response.ok) {
+  const isJson = response.headers.get("content-type")?.includes("application/json");
+  if (!response.ok || !isJson) {
     throw new Error("We couldn't submit this report. Please try again or email complaints@aoki-labs.com.");
   }
 }
