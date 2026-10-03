@@ -59,6 +59,6 @@ function Contact() {
   </PageShell>;
 }
 
-function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: React.ReactNode }) {
+function Field({ id, label, error, children }: { id: string; label: string; error?: string | undefined; children: React.ReactNode }) {
   return <div className="border-b border-border p-4 sm:border-r md:p-5"><Label htmlFor={id} className="font-mono text-[9px] uppercase">{label}</Label><div className="mt-3 [&_input]:h-12 [&_input]:rounded-none [&_textarea]:rounded-none">{children}</div>{error && <p id={`${id}-error`} className="mt-2 text-xs text-coral">{error}</p>}</div>;
 }

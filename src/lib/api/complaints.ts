@@ -1,7 +1,7 @@
 export type ComplaintRequest = {
   issueType: string;
   description: string;
-  attachment?: File;
+  attachment?: File | undefined;
 };
 
 export async function submitComplaint(payload: ComplaintRequest): Promise<void> {
