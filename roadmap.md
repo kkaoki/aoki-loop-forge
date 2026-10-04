@@ -11,3 +11,7 @@
 - [x] Add shared Aoki telemetry bar
 - [x] Add interactive Loop Breaker with three workflows
 - [x] Verify animations, cookie coexistence, and small screens
+
+- [x] Replace the homepage orbit with the Aoki System Matrix
+- [x] Remove unused orbit animation code
+- [ ] Verify pipeline updates and desktop/mobile rendering

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import logoAsset from "../assets/aoki-labs-logo.svg.asset.json";
 import { LoopBreaker } from "../components/loop-breaker";
+import { SystemMatrix } from "../components/system-matrix";
 
 const tasks = ["Data Entry", "Documents", "Spreadsheets", "Reporting", "Client Updates", "Approvals", "Scheduling", "Handoffs"];
 const systems = [
@@ -37,23 +37,8 @@ function Homepage() {
           <div className="flex items-center justify-between border-t border-border pt-5 font-mono text-[9px]"><span>SCROLL TO TRACE THE LOOP</span><span>↓ 07 STATES</span></div>
         </div>
 
-        <div className="relative flex min-h-[560px] items-center justify-center bg-jade p-6 md:p-12">
-          <div className="absolute left-6 top-6 font-mono text-[9px] font-semibold">LIVE SYSTEM / RESTRUCTURING</div>
-          <div className="relative aspect-square w-full max-w-[560px] border border-foreground/35">
-            <div className="absolute inset-[15%] rounded-full border border-foreground/30" />
-            <div className="absolute inset-[31%] rounded-full border border-foreground/50" />
-            <div className="system-pulse absolute inset-[41%] flex items-center justify-center bg-foreground">
-              <img src={logoAsset.url} alt="Aoki Labs" className="size-full mix-blend-screen" />
-            </div>
-            {tasks.slice(0, 6).map((task, index) => {
-              const positions = [[5,8],[66,7],[7,76],[68,78],[1,43],[76,44]] as const;
-              const position = positions[index];
-              if (!position) return null;
-              const [left, top] = position;
-              return <span key={task} className="task-flow absolute border border-foreground bg-background px-2 py-1 font-mono text-[8px] uppercase" style={{ left: `${left}%`, top: `${top}%`, "--task-x": `${46-left}cqw`, "--task-y": `${46-top}cqw`, animationDelay: `${index * -0.65}s` } as React.CSSProperties}>{task}</span>;
-            })}
-            <span className="absolute bottom-3 right-3 font-mono text-[8px]">CHAOS → STRUCTURE</span>
-          </div>
+        <div className="flex min-w-0 items-center justify-center p-5 md:p-8">
+          <SystemMatrix />
         </div>
       </section>
 

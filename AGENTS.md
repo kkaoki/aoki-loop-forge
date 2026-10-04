@@ -13,3 +13,4 @@
 - Reuse `SystemNotFound` for both the `/404` route and the root router fallback so direct and unknown missing paths share one branded recovery experience.
 - Mount shared illustrative lab telemetry in the root shell and reserve its height in page and consent layouts, so fixed controls never obscure content.
 - Keep the Loop Breaker as an isolated frontend simulation with Framer Motion and reduced-motion support, so brand animation cannot imply real data processing.
+- Keep the hero System Matrix as a viewport-paused, reduced-motion-aware frontend demo; never represent its synthetic stream as connected infrastructure.
