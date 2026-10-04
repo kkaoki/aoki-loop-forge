@@ -28,6 +28,7 @@
   --color-lab-background: var(--lab-background);
   --color-lab-foreground: var(--lab-foreground);
   --color-lab-signal: var(--lab-signal);
+  --color-matrix-background: var(--matrix-background);
 }
 
 :root {
@@ -54,6 +55,7 @@
   --lab-foreground: var(--background);
   --lab-signal: color-mix(in oklch, var(--jade) 65%, var(--background));
   --telemetry-height: 58px;
+  --matrix-background: oklch(0.2126 0.0391 285.7);
 }
 
 @layer base {
@@ -76,13 +78,6 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes orbit-task {
-  0% { transform: translate(0, 0); opacity: .25; }
-  35% { opacity: 1; }
-  70% { transform: translate(var(--task-x), var(--task-y)); opacity: 1; }
-  100% { transform: translate(var(--task-x), var(--task-y)); opacity: 0; }
-}
-
 @keyframes system-pulse {
   0%, 100% { transform: scale(.85); opacity: .55; }
   50% { transform: scale(1); opacity: 1; }
@@ -100,10 +95,6 @@
 
 @utility signal-in {
   animation: signal-in 700ms cubic-bezier(.2,.8,.2,1) both;
-}
-
-@utility task-flow {
-  animation: orbit-task 4.2s cubic-bezier(.65,0,.35,1) infinite;
 }
 
 @utility system-pulse {
@@ -129,6 +120,10 @@
   background-size: 24px 24px;
 }
 .telemetry-beacon { animation: system-pulse 2.1s ease-in-out infinite; }
+.matrix-blueprint {
+  background-image: linear-gradient(color-mix(in oklch, var(--jade) 8%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklch, var(--jade) 8%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
 @media (min-width: 640px) {
   :root { --telemetry-height: 38px; }
 }
