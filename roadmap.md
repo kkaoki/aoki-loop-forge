@@ -7,3 +7,7 @@
 - [x] Expand privacy, cookies, terms, and security documents
 - [x] Add persistent cookie consent and preferences
 - [x] Verify forms, consent, legal pages, desktop, mobile, and metadata
+
+- [x] Add shared Aoki telemetry bar
+- [x] Add interactive Loop Breaker with three workflows
+- [x] Verify animations, cookie coexistence, and small screens

@@ -45,7 +45,7 @@ export function CookieConsent() {
   if (!open) return null;
 
   return (
-    <aside aria-label="Cookie consent" className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-4xl border border-foreground bg-background shadow-lg md:inset-x-6 md:bottom-6">
+    <aside aria-label="Cookie consent" className="cookie-consent fixed inset-x-3 z-50 mx-auto max-w-4xl border border-foreground bg-background shadow-lg md:inset-x-6">
       <div className="flex items-center justify-between border-b border-border px-4 py-3 font-mono text-[9px] font-semibold">
         <span>COOKIE CONTROL / CONSENT REQUIRED</span><span>LOCAL / DEVICE</span>
       </div>
