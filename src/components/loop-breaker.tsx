@@ -7,7 +7,7 @@ const workflows = [
   { name: "Copying invoices to ERP", input: "INVOICE.COPY", output: "ERP / INVOICE_SYNC", field: "invoice_id · amount · ledger" },
   { name: "Syncing CRM data", input: "CRM.RECONCILE", output: "CRM / RECORD_SYNC", field: "contact_id · account · updated_at" },
   { name: "Formatting weekly status reports", input: "REPORT.REFORMAT", output: "REPORT / WEEKLY_STREAM", field: "week · progress · exceptions" },
-];
+] as const;
 type Phase = "idle" | "duplicate" | "compress" | "success";
 const statuses: Record<Phase, string> = {
   idle: "AWAITING INPUT", duplicate: "WARNING: MANUAL LOOP MULTIPLYING", compress: "AOKI SYSTEM: REDUCING REPETITION", success: "SUCCESS: REPETITION REMOVED",
