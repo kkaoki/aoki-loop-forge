@@ -9,8 +9,17 @@ const cycleDuration = 6400;
 export function SystemMatrix() {
   const panel = useRef<HTMLDivElement>(null);
   const visible = useInView(panel, { amount: 0.15 });
-  const reduced = useReducedMotion();
+  const initialReduced = useReducedMotion();
+  const [reduced, setReduced] = useState(Boolean(initialReduced));
   const [clock, setClock] = useState({ elapsed: 0, batch: 0 });
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(preference.matches);
+    update();
+    preference.addEventListener("change", update);
+    return () => preference.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     if (!visible || reduced) return;
