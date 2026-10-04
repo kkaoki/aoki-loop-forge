@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import logoAsset from "../assets/aoki-labs-logo.svg.asset.json";
+import { LoopBreaker } from "../components/loop-breaker";
 
 const tasks = ["Data Entry", "Documents", "Spreadsheets", "Reporting", "Client Updates", "Approvals", "Scheduling", "Handoffs"];
 const systems = [
@@ -55,6 +56,8 @@ function Homepage() {
           </div>
         </div>
       </section>
+
+      <LoopBreaker />
 
       <section className="border-b border-border">
         <div className="grid lg:grid-cols-[.38fr_1fr]">
