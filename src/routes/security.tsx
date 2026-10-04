@@ -31,7 +31,7 @@ function Security() {
     { id: "architecture", number: "01", title: "Control architecture", content: <p>Every system follows the same path: customer data, a permission gate, minimum required access, and customer-owned output. Select a node above to inspect it.</p> },
     { id: "access", number: "02", title: "Access management", content: <p>Access is explicit, scoped to the job, reviewable, and revocable. Credentials are transferred at handoff.</p> },
     { id: "incidents", number: "03", title: "Failure handling", content: <p>Failures are designed to be visible, contained, and recoverable, with logs your team can read.</p> },
-    { id: "disclosure", number: "04", title: "Reporting a concern", content: <p>Report security concerns to security@aoki-labs.com. Security concerns are acknowledged within 24 hours and prioritized based on severity.</p> },
+    { id: "disclosure", number: "04", title: "Reporting a concern", content: <p>Report security concerns to security@aoki-labs.com. [RESPONSE COMMITMENTS PENDING]</p> },
   ];
 
   return <PageShell index="09" eyebrow="Privacy / Control architecture" title="Control is the feature." intro="Privacy is not a claim added after the build. It is the shape of the system: deliberate boundaries, minimum access, traceable movement, and customer ownership." accent="jade">

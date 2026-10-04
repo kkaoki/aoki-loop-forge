@@ -13,8 +13,8 @@ export function LegalDocument({ documentId, sections, children }: { documentId: 
       <div className="grid border-b border-border font-mono text-[9px] sm:grid-cols-2 lg:grid-cols-4">
         <Meta label="DOCUMENT" value={documentId} />
         <Meta label="STATUS" value="PUBLIC DRAFT" />
-        <Meta label="VERSION" value="v1.0" />
-        <Meta label="EFFECTIVE" value="October 2026" />
+        <Meta label="VERSION" value="[VERSION PENDING]" />
+        <Meta label="EFFECTIVE" value="[DATE PENDING]" />
       </div>
       <div className="grid lg:grid-cols-[15rem_1fr]">
         <nav aria-label="Document sections" className="border-b border-border p-5 lg:border-b-0 lg:border-r lg:p-6">

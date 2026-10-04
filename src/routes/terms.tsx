@@ -6,7 +6,7 @@ const sections: LegalSection[] = [
   { id: "site", number: "01", title: "Use of this site", content: <p>This website provides information about Aoki Labs. Content is general and does not form an offer or agreement.</p> },
   { id: "engagements", number: "02", title: "Engagements", content: <p>Each project is governed by the scope, responsibilities, timelines, and commercial terms agreed in writing for that project.</p> },
   { id: "ownership", number: "03", title: "Ownership", content: <p>Unless agreed otherwise in writing, delivered systems, documentation, and credentials transfer to the client at handoff.</p> },
-  { id: "liability", number: "04", title: "Liability", content: <p>Liability terms and operational scope limits are strictly governed by individual client master service agreements.</p> },
+  { id: "liability", number: "04", title: "Liability", content: <p>[LIABILITY TERMS PENDING — defined per engagement agreement]</p> },
   { id: "changes", number: "05", title: "Changes", content: <p>We may update these terms. The version and effective date above identify the current document.</p> },
   { id: "contact", number: "06", title: "Contact", content: <p>Questions about these terms: hello@aoki-labs.com.</p> },
 ];
