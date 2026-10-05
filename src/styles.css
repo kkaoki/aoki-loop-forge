@@ -54,7 +54,6 @@
   --lab-background: color-mix(in oklch, var(--foreground) 85%, var(--cobalt));
   --lab-foreground: var(--background);
   --lab-signal: color-mix(in oklch, var(--jade) 65%, var(--background));
-  --telemetry-height: 58px;
   --matrix-background: oklch(0.2126 0.0391 285.7);
 }
 
@@ -67,7 +66,6 @@
     color: var(--foreground);
     font-family: var(--font-sans);
     letter-spacing: 0;
-    padding-bottom: var(--telemetry-height);
   }
   ::selection { background: var(--coral); color: var(--background); }
   a, button { outline-color: var(--ring); }
@@ -78,10 +76,6 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes system-pulse {
-  0%, 100% { transform: scale(.85); opacity: .55; }
-  50% { transform: scale(1); opacity: 1; }
-}
 
 @keyframes flow-trace {
   from { transform: translateX(-120%); }
@@ -99,9 +93,6 @@
   animation: signal-in 700ms cubic-bezier(.2,.8,.2,1) both;
 }
 
-@utility system-pulse {
-  animation: system-pulse 2.1s ease-in-out infinite;
-}
 
 .flow-track { overflow: hidden; }
 .flow-track span {
@@ -114,19 +105,14 @@
 
 .restart-system:hover span, .restart-system:focus-visible span { animation: restart-glitch 180ms steps(2, end) 2; }
 
-.aoki-telemetry { height: var(--telemetry-height); }
-.cookie-consent { bottom: calc(var(--telemetry-height) + 12px); }
+.cookie-consent { bottom: 12px; }
 .loop-stage {
   background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
   background-size: 24px 24px;
 }
-.telemetry-beacon { animation: system-pulse 2.1s ease-in-out infinite; }
 .matrix-blueprint {
   background-image: linear-gradient(color-mix(in oklch, var(--jade) 8%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklch, var(--jade) 8%, transparent) 1px, transparent 1px);
   background-size: 28px 28px;
-}
-@media (min-width: 640px) {
-  :root { --telemetry-height: 38px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
