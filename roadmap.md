@@ -14,8 +14,8 @@
 
 - [x] Replace the homepage orbit with the Aoki System Matrix
 - [x] Remove unused orbit animation code
-- [ ] Verify pipeline updates and desktop/mobile rendering
+- [x] Verify pipeline updates and desktop/mobile rendering
 
-- [ ] Redesign missing-page recovery with glitching telemetry and magnetic restart
-- [ ] Recheck forms, legal documentation, and cookie preferences
-- [ ] Verify missing-page recovery on desktop, mobile, and reduced motion
+- [x] Redesign missing-page recovery with glitching telemetry and magnetic restart
+- [x] Recheck forms, legal documentation, and cookie preferences
+- [x] Verify missing-page recovery on desktop, mobile, and reduced motion
