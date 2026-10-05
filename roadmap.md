@@ -19,3 +19,6 @@
 - [x] Redesign missing-page recovery with glitching telemetry and magnetic restart
 - [x] Recheck forms, legal documentation, and cookie preferences
 - [x] Verify missing-page recovery on desktop, mobile, and reduced motion
+
+- [x] Remove the shared bottom telemetry bar
+- [x] Verify consent bar placement and page bottoms after removal

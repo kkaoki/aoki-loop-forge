@@ -14,7 +14,6 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "../components/site-header";
 import { SystemNotFound } from "../components/system-not-found";
 import { CookieConsent } from "../components/cookie-consent";
-import { AokiTelemetry } from "../components/aoki-telemetry";
 
 function NotFoundComponent() {
   return <SystemNotFound />;
@@ -106,7 +105,6 @@ function RootComponent() {
       <SiteHeader />
       <Outlet />
       <CookieConsent />
-      <AokiTelemetry />
     </QueryClientProvider>
   );
 }
