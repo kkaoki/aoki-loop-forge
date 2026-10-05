@@ -88,9 +88,11 @@
   to { transform: translateX(420%); }
 }
 
-@keyframes reconnect-trace {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
+@keyframes restart-glitch {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  50% { transform: translateX(2px); }
+  75% { transform: translateX(-1px); }
 }
 
 @utility signal-in {
@@ -110,8 +112,7 @@
   animation: flow-trace 3.2s linear infinite;
 }
 
-.reconnect-line { clip-path: inset(0 100% 0 0); }
-.reconnect-line.is-active { animation: reconnect-trace 1.5s cubic-bezier(.2,.8,.2,1) forwards; }
+.restart-system:hover span, .restart-system:focus-visible span { animation: restart-glitch 180ms steps(2, end) 2; }
 
 .aoki-telemetry { height: var(--telemetry-height); }
 .cookie-consent { bottom: calc(var(--telemetry-height) + 12px); }
