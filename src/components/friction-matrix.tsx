@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
 const processes = [
   { index: "01", label: "DATA ENTRY", tag: "[LATENCY: HIGH]" },
@@ -13,71 +12,68 @@ const processes = [
   { index: "08", label: "HANDOFFS", tag: "[CONTEXT_LOSS: 40%]" },
 ];
 
+type Phase = "grid" | "collapsing" | "done";
+
 export function FrictionMatrix() {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(rootRef, { margin: "-30% 0px" });
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const buttonNear = useInView(buttonRef, { margin: "-42% 0px -42% 0px" });
   const reduceMotion = useReducedMotion();
-  const [collapsed, setCollapsed] = useState(false);
+  const [phase, setPhase] = useState<Phase>("grid");
 
   useEffect(() => {
-    if (inView) setCollapsed(true);
-  }, [inView]);
+    if (buttonNear && phase === "grid") setPhase("collapsing");
+  }, [buttonNear, phase]);
+
+  const toggle = () => setPhase((current) => (current === "grid" ? "collapsing" : "grid"));
 
   return (
-    <div ref={rootRef} className="flex w-full flex-col gap-6 p-5 md:p-10">
-      <AnimatePresence mode="wait">
-        {collapsed ? (
-          <motion.div
-            key="collapsed"
-            initial={reduceMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.4 }}
-            className="grid grid-cols-2 gap-px border border-jade bg-jade/40 md:grid-cols-4"
-            aria-hidden={false}
-          >
-            {processes.map((process, index) => (
-              <motion.div
-                key={process.index}
-                initial={reduceMotion ? false : { opacity: 1 }}
-                animate={{ opacity: [1, 0.35, 1, 0] }}
-                transition={{ duration: 0.9, delay: index * 0.08, times: [0, 0.4, 0.7, 1] }}
-                className="flex min-h-28 flex-col justify-between bg-background p-4"
-              >
-                <span className="font-mono text-[9px] font-semibold text-muted-foreground">{process.index} / {process.label}</span>
-                <span className="font-mono text-[9px] text-coral">{process.tag}</span>
-              </motion.div>
-            ))}
-          </motion.div>
-        ) : (
-          <motion.div
-            key="grid"
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0 }}
-            className="grid grid-cols-2 gap-px border border-jade bg-jade/40 md:grid-cols-4"
-          >
-            {processes.map((process) => (
-              <div
-                key={process.index}
-                className="group flex min-h-28 cursor-crosshair flex-col justify-between bg-background p-4 transition-colors duration-200 hover:bg-coral"
-              >
-                <span className="font-mono text-[9px] font-semibold text-muted-foreground group-hover:text-primary-foreground">{process.index} / {process.label}</span>
-                <span className="font-mono text-[9px] text-coral group-hover:text-primary-foreground">
-                  <span className="group-hover:hidden">{process.tag}</span>
-                  <span className="hidden font-semibold group-hover:inline">→ AOKI ENGINE MAPPED</span>
-                </span>
-              </div>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
+    <div className="flex w-full flex-col gap-6 p-5 md:p-10">
+      {phase !== "done" && (
+        <motion.div
+          layout
+          className="grid grid-cols-2 gap-px border border-jade bg-jade/40 md:grid-cols-4"
+        >
+          {processes.map((process, index) => (
+            <motion.div
+              key={process.index}
+              animate={
+                phase === "collapsing"
+                  ? reduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: [1, 0.3, 1, 0] }
+                  : { opacity: 1 }
+              }
+              transition={
+                phase === "collapsing"
+                  ? { duration: reduceMotion ? 0.3 : 0.8, delay: reduceMotion ? 0 : index * 0.07 }
+                  : { duration: 0.3 }
+              }
+              onAnimationComplete={() => {
+                if (phase === "collapsing" && index === processes.length - 1) setPhase("done");
+              }}
+              className="group flex min-h-28 cursor-crosshair flex-col justify-between bg-background p-4 transition-colors duration-200 hover:bg-coral"
+            >
+              <span className="font-mono text-[9px] font-semibold text-muted-foreground group-hover:text-primary-foreground">
+                {process.index} / {process.label}
+              </span>
+              <span className="font-mono text-[9px] text-coral group-hover:text-primary-foreground">
+                <span className="group-hover:hidden">{process.tag}</span>
+                <span className="hidden font-semibold group-hover:inline">→ AOKI ENGINE MAPPED</span>
+              </span>
+            </motion.div>
+          ))}
+        </motion.div>
+      )}
 
       <button
+        ref={buttonRef}
         type="button"
-        onClick={() => setCollapsed((value) => !value)}
-        className="flex items-center justify-center gap-3 self-center border border-foreground bg-foreground px-6 py-4 text-primary-foreground transition-colors hover:bg-coral hover:border-coral"
+        onClick={toggle}
+        className="flex items-center justify-center gap-3 self-center border border-foreground bg-foreground px-6 py-4 text-primary-foreground transition-colors hover:border-coral hover:bg-coral"
       >
         <span className="size-2 bg-coral" />
         <span className="font-mono text-[9px] font-semibold">
-          {collapsed ? "[AOKI SYSTEM LAYER: RUNNING]" : "[SYSTEM REDUCTION / 8 → 1]"}
+          {phase === "done" ? "[AOKI SYSTEM LAYER: RUNNING]" : "[SYSTEM REDUCTION / 8 → 1]"}
         </span>
       </button>
     </div>
