@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LoopBreaker } from "../components/loop-breaker";
 import { SystemMatrix } from "../components/system-matrix";
+import { FrictionMatrix } from "../components/friction-matrix";
 
-const tasks = ["Data Entry", "Documents", "Spreadsheets", "Reporting", "Client Updates", "Approvals", "Scheduling", "Handoffs"];
 const systems = [
   { index: "01", title: "Workflow Automation", copy: "Remove repetitive actions across teams, tools, and decisions.", color: "group-hover:bg-jade" },
   { index: "02", title: "AI-Powered Ops", copy: "Apply intelligence where context matters—not where theatre sells.", color: "group-hover:bg-apricot" },
@@ -51,16 +51,8 @@ function Homepage() {
             <h2 className="mt-8 font-display text-5xl font-semibold uppercase leading-[.88] md:text-7xl">Eight tasks.<br />One drag.</h2>
             <p className="mt-8 max-w-sm leading-relaxed">Unstructured work compounds. Every handoff adds delay, every copy creates risk, every repeat drains attention.</p>
           </div>
-          <div className="relative grid min-h-[620px] place-items-center overflow-hidden p-5 md:p-10">
-            <div className="absolute inset-0 grid grid-cols-8 opacity-40">{tasks.map(task => <div key={task} className="border-r border-border" />)}</div>
-            <div className="relative h-[480px] w-full max-w-3xl">
-              {tasks.map((task, index) => (
-                <div key={task} className="absolute left-1/2 flex h-16 w-[min(90%,520px)] -translate-x-1/2 items-center justify-between border border-foreground bg-background px-5 shadow-[8px_8px_0_var(--apricot)] transition-all duration-500 hover:z-20 hover:-translate-y-3 hover:bg-apricot" style={{ top: `${index * 45}px`, transform: `translateX(-50%) rotate(${(index % 2 ? 1 : -1) * index * .5}deg)`, width: `${90-index*4}%` }}>
-                  <span className="font-mono text-[9px]">INPUT / 0{index + 1}</span><span className="font-display text-lg font-semibold uppercase">{task}</span>
-                </div>
-              ))}
-              <div className="absolute bottom-0 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 bg-foreground px-6 py-4 text-primary-foreground"><span className="size-2 bg-coral" /><span className="font-mono text-[9px] font-semibold">SYSTEM REDUCTION / 8 → 1</span></div>
-            </div>
+          <div className="grid place-items-center">
+            <FrictionMatrix />
           </div>
         </div>
       </section>
