@@ -7,7 +7,7 @@ const sections: LegalSection[] = [
   { id: "collected", number: "02", title: "What we collect", content: <><p>Information you send us: name, email, company, and the workflow details you choose to share.</p><p>Technical information needed to run the site securely, such as basic request logs.</p></> },
   { id: "use", number: "03", title: "How we use it", content: <p>To reply to you, scope and deliver work, maintain secure systems, and meet legal obligations. We do not sell personal information.</p> },
   { id: "client-data", number: "04", title: "Client system data", content: <p>Data processed inside client automations stays within the environments and permissions the client approves, under minimum required access.</p> },
-  { id: "retention", number: "05", title: "Retention", content: <p>We keep information only as long as needed for the purpose it was collected. [RETENTION PERIODS PENDING]</p> },
+  { id: "retention", number: "05", title: "Retention", content: <p>Data is retained only for the duration of the active engagement plus 30 days post-handoff, after which client logs are purged.</p> },
   { id: "rights", number: "06", title: "Your rights", content: <p>You can request access, correction, or deletion of your information by emailing privacy@aoki-labs.com.</p> },
 ];
 
