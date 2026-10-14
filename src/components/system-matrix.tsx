@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 
 const inputs = ["42_INVOICES.CSV", "18_CRM_RECORDS.JSON", "07_STATUS_REPORTS.CSV"] as const;
@@ -9,8 +9,7 @@ const cycleDuration = 6400;
 export function SystemMatrix() {
   const panel = useRef<HTMLDivElement>(null);
   const visible = useInView(panel, { amount: 0.15 });
-  const initialReduced = useReducedMotion();
-  const [reduced, setReduced] = useState(Boolean(initialReduced));
+  const [reduced, setReduced] = useState(false);
   const [clock, setClock] = useState({ elapsed: 0, batch: 0 });
 
   useEffect(() => {

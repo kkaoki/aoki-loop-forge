@@ -1,8 +1,8 @@
 # Roadmap
 
-- [ ] Streamline Loop Breaker into a two-column text terminal
-- [ ] Replace process-grid collapse with readable in-place automation states
-- [ ] Verify both homepage interactions and narrow-screen layouts
+- [x] Streamline Loop Breaker into a two-column text terminal
+- [x] Replace process-grid collapse with readable in-place automation states
+- [x] Verify both homepage interactions and narrow-screen layouts
 
 - [x] Build contact form and exact submission state machine
 - [x] Build complaints form with validated optional attachment
