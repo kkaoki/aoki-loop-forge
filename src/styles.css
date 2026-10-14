@@ -29,6 +29,7 @@
   --color-lab-foreground: var(--lab-foreground);
   --color-lab-signal: var(--lab-signal);
   --color-matrix-background: var(--matrix-background);
+  --color-ivory: var(--ivory);
 }
 
 :root {
@@ -55,6 +56,8 @@
   --lab-foreground: var(--background);
   --lab-signal: color-mix(in oklch, var(--jade) 65%, var(--background));
   --matrix-background: oklch(0.2126 0.0391 285.7);
+  --ivory: oklch(0.942 0.02 86);
+  --shadow-process-active: inset 0 0 0 1px var(--jade), 0 0 12px color-mix(in oklch, var(--jade) 20%, transparent);
 }
 
 @layer base {
@@ -106,6 +109,7 @@
 .restart-system:hover span, .restart-system:focus-visible span { animation: restart-glitch 180ms steps(2, end) 2; }
 
 .cookie-consent { bottom: 12px; }
+.friction-automated { box-shadow: var(--shadow-process-active); }
 .loop-stage {
   background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
   background-size: 24px 24px;

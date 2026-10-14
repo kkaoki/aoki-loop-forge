@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Button } from "./ui/button";
 
 const processes = [
   { index: "01", label: "DATA ENTRY", tag: "[LATENCY: HIGH]" },
@@ -12,70 +13,28 @@ const processes = [
   { index: "08", label: "HANDOFFS", tag: "[CONTEXT_LOSS: 40%]" },
 ];
 
-type Phase = "grid" | "collapsing" | "done";
-
 export function FrictionMatrix() {
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const buttonNear = useInView(buttonRef, { margin: "-42% 0px -42% 0px" });
   const reduceMotion = useReducedMotion();
-  const [phase, setPhase] = useState<Phase>("grid");
-
-  useEffect(() => {
-    if (buttonNear && phase === "grid") setPhase("collapsing");
-  }, [buttonNear, phase]);
-
-  const toggle = () => setPhase((current) => (current === "grid" ? "collapsing" : "grid"));
+  const [automated, setAutomated] = useState(false);
 
   return (
-    <div className="flex w-full flex-col gap-6 p-5 md:p-10">
-      {phase !== "done" && (
-        <motion.div
-          layout
-          className="grid grid-cols-2 gap-px border border-jade bg-jade/40 md:grid-cols-4"
-        >
-          {processes.map((process, index) => (
-            <motion.div
-              key={process.index}
-              animate={
-                phase === "collapsing"
-                  ? reduceMotion
-                    ? { opacity: 0 }
-                    : { opacity: [1, 0.3, 1, 0] }
-                  : { opacity: 1 }
-              }
-              transition={
-                phase === "collapsing"
-                  ? { duration: reduceMotion ? 0.3 : 0.8, delay: reduceMotion ? 0 : index * 0.07 }
-                  : { duration: 0.3 }
-              }
-              onAnimationComplete={() => {
-                if (phase === "collapsing" && index === processes.length - 1) setPhase("done");
-              }}
-              className="group flex min-h-28 cursor-crosshair flex-col justify-between bg-background p-4 transition-colors duration-200 hover:bg-coral"
-            >
-              <span className="font-mono text-[9px] font-semibold text-muted-foreground group-hover:text-primary-foreground">
-                {process.index} / {process.label}
-              </span>
-              <span className="font-mono text-[9px] text-coral group-hover:text-primary-foreground">
-                <span className="group-hover:hidden">{process.tag}</span>
-                <span className="hidden font-semibold group-hover:inline">→ AOKI ENGINE MAPPED</span>
-              </span>
-            </motion.div>
-          ))}
-        </motion.div>
-      )}
-
-      <button
-        ref={buttonRef}
-        type="button"
-        onClick={toggle}
-        className="flex items-center justify-center gap-3 self-center border border-foreground bg-foreground px-6 py-4 text-primary-foreground transition-colors hover:border-coral hover:bg-coral"
-      >
-        <span className="size-2 bg-coral" />
-        <span className="font-mono text-[9px] font-semibold">
-          {phase === "done" ? "[AOKI SYSTEM LAYER: RUNNING]" : "[SYSTEM REDUCTION / 8 → 1]"}
-        </span>
-      </button>
+    <div className="flex w-full flex-col gap-6 p-5 md:p-8">
+      <div id="friction-process-grid" className="grid grid-cols-2 gap-2 xl:grid-cols-4">
+        {processes.map((process, index) => (
+          <motion.div key={process.index} animate={{ opacity: 1 }} className={`group flex min-h-40 min-w-0 flex-col justify-between border p-3 transition-[border-color,box-shadow,background-color] duration-300 md:p-4 ${automated ? "friction-automated border-jade bg-jade/5" : "border-jade/60 bg-background hover:bg-coral"}`}>
+            <div className="flex items-center justify-between font-mono text-[11px] font-semibold text-muted-foreground"><span>{process.index} /</span><span className={automated ? "text-foreground" : "group-hover:text-primary-foreground"}>{automated ? "●" : "↗"}</span></div>
+            <motion.p key={automated ? "automated" : "manual"} initial={{ opacity: reduceMotion ? 1 : .4 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : .3, delay: reduceMotion ? 0 : index * .04 }} className={`my-4 break-words font-mono text-[13px] font-bold leading-6 ${automated ? "text-foreground" : "text-foreground group-hover:text-primary-foreground"}`}>{automated ? "[PROCESS: AUTOMATED]" : process.label}</motion.p>
+            <div className={`min-h-10 break-words font-mono text-[10px] font-semibold leading-5 ${automated ? "text-foreground" : "text-coral group-hover:text-primary-foreground"}`}>
+              {automated ? process.label : <><span className="group-hover:hidden">{process.tag}</span><span className="hidden group-hover:inline">→ AOKI ENGINE MAPPED</span></>}
+            </div>
+          </motion.div>
+        ))}
+      </div>
+      <Button type="button" variant="outline" aria-pressed={automated} aria-controls="friction-process-grid" onClick={() => setAutomated((value) => !value)} className="h-auto min-h-14 max-w-full gap-3 self-center whitespace-normal rounded-none border-foreground bg-foreground px-5 py-4 text-primary-foreground hover:border-jade hover:bg-jade hover:text-primary-foreground">
+        <span aria-hidden="true" className={`size-2 shrink-0 ${automated ? "bg-primary-foreground" : "bg-coral"}`} />
+        <span className="font-mono text-[10px] font-semibold leading-5">{automated ? "[AOKI SYSTEM LAYER: RUNNING]" : "[ENTER SYSTEM LEVEL: HARDWARE]"}</span>
+      </Button>
+      <span role="status" className="sr-only">{automated ? "All eight processes automated. Simulation running." : "Eight manual processes. Simulation ready."}</span>
     </div>
   );
 }
