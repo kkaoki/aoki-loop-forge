@@ -2,21 +2,21 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "../components/page-shell";
 
 const process = [
-  { stage: "Discover", day: "01", action: "Name the repetition, risk, and result worth changing.", artifact: "PROBLEM FRAME" },
-  { stage: "Observe", day: "03", action: "Watch the work as it happens—not as the process map claims.", artifact: "REAL WORK TRACE" },
-  { stage: "Reduce", day: "06", action: "Remove waste before any automation makes it permanent.", artifact: "MINIMUM LOOP" },
-  { stage: "Architect", day: "09", action: "Set permissions, boundaries, failure paths, and ownership.", artifact: "CONTROL MODEL" },
-  { stage: "Prototype", day: "13", action: "Test the smallest complete system against live edge cases.", artifact: "WORKING PROOF" },
-  { stage: "Build", day: "17", action: "Engineer, connect, monitor, and document the production system.", artifact: "CONTROLLED SYSTEM" },
-  { stage: "Prove", day: "25", action: "Run alongside the old workflow until the output earns trust.", artifact: "EVIDENCE LOG" },
-  { stage: "Handoff", day: "30", action: "Transfer access, operating knowledge, and full control.", artifact: "CUSTOMER OWNERSHIP" },
+  { stage: "Discover", day: "01", action: "Define the operational objective, proprietary logic, hardware context, and constraints that architecture must respect.", artifact: "ENGINEERING BRIEF" },
+  { stage: "Observe", day: "03", action: "Trace data flows, platform dependencies, human decisions, and edge-device interactions across the existing ecosystem.", artifact: "ECOSYSTEM TRACE" },
+  { stage: "Reduce", day: "06", action: "Remove redundant dependencies and isolate the essential state transitions before adding intelligence or infrastructure.", artifact: "SYSTEM BOUNDARIES" },
+  { stage: "Architect", day: "09", action: "Design API contracts, data models, deployment boundaries, permission gates, and deterministic recovery paths.", artifact: "ARCHITECTURE MODEL" },
+  { stage: "Prototype", day: "13", action: "Validate critical assumptions with an end-to-end proof spanning software, reasoning engines, or spatial interfaces as required.", artifact: "TECHNICAL PROOF" },
+  { stage: "Build", day: "17", action: "Engineer bespoke software, integrate enterprise platforms, and instrument private infrastructure for controlled operation.", artifact: "DEPLOYABLE ECOSYSTEM" },
+  { stage: "Prove", day: "25", action: "Evaluate outputs, failure recovery, and operational behavior against agreed acceptance criteria and representative edge cases.", artifact: "VALIDATION EVIDENCE" },
+  { stage: "Handoff", day: "30", action: "Transfer source, deployment controls, architecture documentation, and the knowledge to operate the ecosystem independently.", artifact: "CUSTOMER OWNERSHIP" },
 ];
 
-export const Route = createFileRoute("/how-it-works")({ head: () => ({ meta: [{ title: "The 30-Day Automation Method — Aoki Labs" }, { name: "description", content: "Aoki Labs' eight-stage process turns repetitive operations into a controlled, customer-owned system in 30 days." }, { property: "og:title", content: "The 30-Day Automation Method — Aoki Labs" }, { property: "og:description", content: "Discover, reduce, build, prove, and hand off in eight controlled stages." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }), component: Method });
+export const Route = createFileRoute("/how-it-works")({ head: () => ({ meta: [{ title: "The 30-Day Ecosystem Engineering Method — Aoki Labs" }, { name: "description", content: "Aoki Labs' eight-stage engineering method: trace enterprise complexity, architect private infrastructure, validate bespoke systems, and transfer ownership." }, { property: "og:title", content: "The 30-Day Ecosystem Engineering Method — Aoki Labs" }, { property: "og:description", content: "From engineering brief to customer-owned ecosystem: eight stages of architecture, prototyping, deployment, and validation." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }), component: Method });
 
 function Method() {
   return (
-    <PageShell index="01" eyebrow="Method / 01—08" title="Trace every loop." intro="No transformation theatre. We follow the real work, remove what should not exist, and build the smallest complete system that closes the loop." accent="cobalt">
+    <PageShell index="01" eyebrow="Engineering method / 01—08" title="Architect the unknown." intro="Complexity is the starting material. We trace the enterprise ecosystem, test novel interactions, and engineer private software and infrastructure around the operational reality—not a prebuilt template." accent="cobalt">
       <div className="mt-16 grid border border-border bg-cobalt text-primary-foreground md:grid-cols-[.75fr_1.25fr]">
         <div className="border-b border-primary-foreground/30 p-6 md:border-b-0 md:border-r md:p-8">
           <p className="font-mono text-[9px] font-semibold">30-DAY EXIT PLAN</p>
@@ -39,7 +39,7 @@ function Method() {
       </ol>
       <div className="mt-16 grid gap-8 border-t border-border pt-8 md:grid-cols-2">
         <h2 className="font-display text-4xl font-semibold uppercase md:text-6xl">Confidence is an output.</h2>
-        <p className="max-w-lg text-lg leading-relaxed">You see what the system does, where it can act, how it fails, and how to run it without us. Handoff is not a closing meeting. It is the final engineering requirement.</p>
+        <p className="max-w-lg text-lg leading-relaxed">You own the architecture, understand the intelligence boundaries, and can operate, inspect, and extend the system without us. Handoff is not a closing meeting. It is the final engineering requirement.</p>
       </div>
     </PageShell>
   );

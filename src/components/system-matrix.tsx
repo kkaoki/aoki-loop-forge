@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 
-const inputs = ["42_INVOICES.CSV", "18_CRM_RECORDS.JSON", "07_STATUS_REPORTS.CSV"] as const;
-const outputs = ["ERP_SYNC_COMPLETE", "CRM_SYNC_COMPLETE", "REPORT_STREAM_COMPLETE"] as const;
+const inputs = ["ERP_SUPPLY_CHAIN.EVENTS", "SPATIAL_GESTURE.STREAM", "COMPLIANCE_DOCUMENTS.CORPUS"] as const;
+const outputs = ["MULTI_NODE_STATE_SYNCED", "EDGE_COMMAND_ROUTED", "AUDIT_EVIDENCE_STRUCTURED"] as const;
 const cycleDuration = 6400;
 
 export function SystemMatrix() {
