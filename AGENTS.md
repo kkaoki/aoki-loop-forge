@@ -17,3 +17,4 @@
 - Keep the hero System Matrix as a viewport-paused, reduced-motion-aware frontend demo; never represent its synthetic stream as connected infrastructure.
 
 - Keep process automation states inside the original eight grid cells rather than replacing the grid, so interaction preserves context and geometry.
+- Share core capability definitions between the homepage and services page so service positioning stays consistent without duplicated copy.

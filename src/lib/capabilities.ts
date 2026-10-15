@@ -1,0 +1,8 @@
+export const positioning = "We engineer private automation ecosystems, custom software infrastructure, and advanced operational interfaces for enterprise workflows.";
+
+export const capabilities = [
+  { index: "01", title: "Automation Ecosystems", copy: "Multi-layered, self-healing operational pipelines connecting distributed software, custom databases, and enterprise platforms.", type: "DISTRIBUTED OPERATIONS", signal: "ECOSYSTEM ORCHESTRATED", color: "group-hover:bg-jade" },
+  { index: "02", title: "Aoki Intelligence & Computer Vision", copy: "Custom AI agents, document reasoning engines, and gesture/spatial command systems tailored to hardware and edge environments.", type: "CONTEXT / VISION / SPATIAL INPUT", signal: "INTELLIGENCE EMBEDDED", color: "group-hover:bg-apricot" },
+  { index: "03", title: "System Integration & Infrastructure", copy: "Deep API architecture, private VPC deployments, and deterministic middleware built directly into your secure stack.", type: "APIS / PRIVATE INFRASTRUCTURE", signal: "STACK INTEGRATED", color: "group-hover:bg-cobalt group-hover:text-primary-foreground" },
+  { index: "04", title: "Bespoke Operating Platforms", copy: "End-to-end custom automation software engineered strictly around your proprietary business logic.", type: "PROPRIETARY BUSINESS LOGIC", signal: "PLATFORM ENGINEERED", color: "group-hover:bg-coral group-hover:text-primary-foreground" },
+] as const;
