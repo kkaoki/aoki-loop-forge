@@ -32,7 +32,7 @@ export function PageShell({
         </aside>
         <div className="min-h-[65vh] min-w-0 px-5 py-12 md:px-10 md:py-20 lg:px-16">
           <p className="font-mono text-[10px] font-semibold uppercase text-muted-foreground">{eyebrow}</p>
-          <h1 className="mt-7 max-w-5xl break-words font-display text-[clamp(3.5rem,10vw,9rem)] font-semibold uppercase leading-[0.82] text-foreground">
+          <h1 className="mt-7 max-w-5xl break-words font-display text-5xl font-semibold uppercase leading-[0.82] text-foreground md:text-7xl xl:text-9xl">
             {title}
           </h1>
           <p className="mt-10 max-w-2xl text-lg leading-relaxed text-foreground md:text-xl">{intro}</p>

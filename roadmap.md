@@ -1,8 +1,8 @@
 # Roadmap
 
-- [ ] Elevate homepage positioning and align core service capabilities across pages
-- [ ] Upgrade terminal examples and engineering-method copy
-- [ ] Verify enterprise simulations and long-title layouts across screen sizes
+- [x] Elevate homepage positioning and align core service capabilities across pages
+- [x] Upgrade terminal examples and engineering-method copy
+- [x] Verify enterprise simulations and long-title layouts across screen sizes
 
 - [x] Streamline Loop Breaker into a two-column text terminal
 - [x] Replace process-grid collapse with readable in-place automation states
