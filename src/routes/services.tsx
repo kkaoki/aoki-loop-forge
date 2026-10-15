@@ -1,23 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { PageShell } from "../components/page-shell";
+import { capabilities } from "../lib/capabilities";
 
 const services = [
-  { title: "Workflow Automation", type: "REPETITION", outcome: "Multi-step work runs on rules, not reminders.", signal: "TIME RETURNED" },
-  { title: "AI-Powered Operations", type: "JUDGEMENT", outcome: "Context-heavy work gets a controlled intelligence layer.", signal: "DECISIONS ASSISTED" },
-  { title: "System Integration", type: "CONNECTION", outcome: "Fragmented tools exchange the minimum information required.", signal: "TOOLS ALIGNED" },
-  { title: "Custom Automation", type: "LOGIC", outcome: "Your edge cases become deliberate operating logic.", signal: "GAPS CLOSED" },
-  { title: "Internal Tools", type: "INTERFACE", outcome: "Teams control complex workflows through one usable surface.", signal: "CONTROL VISIBLE" },
-  { title: "Data Orchestration", type: "MOVEMENT", outcome: "Information arrives clean, traceable, and ready to act on.", signal: "INPUTS NORMALISED" },
-  { title: "System Recovery", type: "RESILIENCE", outcome: "Failed steps surface clearly and recover without hidden damage.", signal: "FAILURES CONTAINED" },
-  { title: "Handoff & Enablement", type: "OWNERSHIP", outcome: "Your team receives the keys, operating guide, and confidence.", signal: "DEPENDENCY REMOVED" },
+  ...capabilities.map((capability) => ({ ...capability, outcome: capability.copy })),
+  { title: "Advanced Operational Interfaces", type: "HUMAN / MACHINE CONTROL", outcome: "Purpose-built command surfaces make complex systems operable across software, devices, and physical environments.", signal: "CONTROL MADE TANGIBLE" },
+  { title: "Data Architecture & Orchestration", type: "SCHEMAS / EVENT STREAMS", outcome: "Custom data models, event-driven orchestration, and traceable transformations give distributed operations a coherent foundation.", signal: "DATA CONTRACTS ALIGNED" },
+  { title: "Reliability & System Observability", type: "FAILURE / RECOVERY / EVIDENCE", outcome: "Instrumented systems expose failure paths, reconcile state, and recover through deliberate, testable engineering.", signal: "RESILIENCE ENGINEERED" },
+  { title: "Infrastructure Handoff & Enablement", type: "OPERATING KNOWLEDGE / OWNERSHIP", outcome: "Source, deployment controls, architecture documentation, and operating knowledge transfer to your team—not into a permanent agency dependency.", signal: "CUSTOMER CONTROL" },
 ];
 
-export const Route = createFileRoute("/services")({ head: () => ({ meta: [{ title: "Automation Systems & Services — Aoki Labs" }, { name: "description", content: "Eight connected automation capabilities for private, controlled operations—from workflow design and AI operations to handoff." }, { property: "og:title", content: "Automation Systems & Services — Aoki Labs" }, { property: "og:description", content: "Eight connected capabilities for work that should run itself." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }), component: Services });
+export const Route = createFileRoute("/services")({ head: () => ({ meta: [{ title: "Enterprise Ecosystems & Engineering Capabilities — Aoki Labs" }, { name: "description", content: "Private automation ecosystems, AI and computer vision, bespoke operating platforms, and secure infrastructure engineered by Aoki Labs." }, { property: "og:title", content: "Enterprise Ecosystems & Engineering Capabilities — Aoki Labs" }, { property: "og:description", content: "Four core engineering disciplines. Eight capabilities spanning distributed systems, advanced interfaces, and customer-owned infrastructure." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }), component: Services });
 
 function Services() {
   return (
-    <PageShell index="02" eyebrow="Systems / 01—08" title="Work that runs itself." intro="We engineer the operating layer between repetitive work and human judgement. Every system is private, observable, and built for your team to own." accent="jade">
+    <PageShell index="02" eyebrow="Engineering capabilities / 01—08" title="Engineer the ecosystem." intro="A creative-technology laboratory for complex enterprise operations. Four core engineering disciplines—extended through advanced interfaces, data architecture, reliability, and infrastructure handoff." accent="jade">
       <div className="mt-16 border-l border-t border-border">
         {services.map((service, index) => (
           <article key={service.title} className="group grid min-h-48 border-b border-r border-border transition-colors hover:bg-jade md:grid-cols-[90px_1fr_1fr]">
@@ -27,7 +25,7 @@ function Services() {
             </div>
             <div className="border-b border-border p-5 md:border-b-0 md:border-r md:p-7">
               <p className="font-mono text-[9px] font-semibold text-muted-foreground group-hover:text-foreground">INPUT / {service.type}</p>
-              <h2 className="mt-8 font-display text-2xl font-semibold uppercase md:text-3xl">{service.title}</h2>
+              <h2 className="mt-8 break-words font-display text-2xl font-semibold uppercase md:text-3xl">{service.title}</h2>
             </div>
             <div className="flex flex-col justify-between gap-8 p-5 md:p-7">
               <p className="max-w-md text-sm leading-relaxed">{service.outcome}</p>
@@ -37,7 +35,7 @@ function Services() {
         ))}
       </div>
       <div className="mt-16 flex flex-col justify-between gap-8 border-t border-border pt-8 md:flex-row md:items-end">
-        <p className="max-w-lg font-display text-3xl font-semibold uppercase md:text-5xl">The right system starts with the drag—not the software.</p>
+        <p className="max-w-lg font-display text-3xl font-semibold uppercase md:text-5xl">Complex operations deserve purpose-built architecture.</p>
         <Link to="/contact" className="w-fit border-b-2 border-coral pb-2 font-mono text-[10px] font-bold">SHOW US THE LOOP ↗</Link>
       </div>
     </PageShell>

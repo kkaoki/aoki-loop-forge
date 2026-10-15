@@ -4,9 +4,9 @@ import { ArrowUpRight, RotateCcw, Terminal } from "lucide-react";
 import { Button } from "./ui/button";
 
 const workflows = [
-  { name: "Copying invoices to ERP", input: "INVOICE.COPY", output: "ERP / INVOICE_SYNC", field: "invoice_id · amount · ledger" },
-  { name: "Syncing CRM data", input: "CRM.RECONCILE", output: "CRM / RECORD_SYNC", field: "contact_id · account · updated_at" },
-  { name: "Formatting weekly status reports", input: "REPORT.REFORMAT", output: "REPORT / WEEKLY_STREAM", field: "week · progress · exceptions" },
+  { name: "Multi-Node ERP & Supply Chain Sync", input: "ERP_NODES / SUPPLY_CHAIN_EVENTS", output: "ECOSYSTEM / DISTRIBUTED_STATE_SYNCED", field: "node_id · inventory_delta · reconciliation_state" },
+  { name: "Spatial / Gesture Command Data Ingestion", input: "EDGE_SENSOR / SPATIAL_GESTURE_STREAM", output: "INTERFACE / SPATIAL_COMMAND_ROUTED", field: "pose_vector · gesture_intent · device_context" },
+  { name: "Automated Document Reasoning & Compliance Audit", input: "DOCUMENT_CORPUS / POLICY_CONSTRAINTS", output: "REASONING / AUDIT_EVIDENCE_STRUCTURED", field: "document_id · policy_match · evidence_trace" },
 ] as const;
 type Phase = "idle" | "input" | "routing" | "success";
 const statuses: Record<Phase, string> = {
@@ -38,7 +38,7 @@ export function LoopBreaker() {
     <section aria-labelledby="loop-breaker-title" className="border-b border-border px-5 py-12 md:px-8 md:py-16">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div><p className="font-mono text-[9px] font-semibold text-coral">02.1 / INTERACTIVE SYSTEM</p><h2 id="loop-breaker-title" className="mt-4 font-display text-3xl font-semibold uppercase md:text-5xl">The Loop Breaker</h2></div>
-        <span className="font-mono text-[9px] text-muted-foreground">MANUAL INPUT → STRUCTURED OUTPUT</span>
+        <span className="font-mono text-[9px] text-muted-foreground">DISTRIBUTED INPUT → DETERMINISTIC OUTPUT</span>
       </div>
       <div className="grid overflow-hidden border border-foreground bg-ivory md:grid-cols-[.85fr_1.15fr]">
         <div className="min-w-0 p-5 md:p-7">

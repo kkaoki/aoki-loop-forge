@@ -2,21 +2,16 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { LoopBreaker } from "../components/loop-breaker";
 import { SystemMatrix } from "../components/system-matrix";
 import { FrictionMatrix } from "../components/friction-matrix";
+import { capabilities as systems, positioning } from "../lib/capabilities";
 
-const systems = [
-  { index: "01", title: "Workflow Automation", copy: "Remove repetitive actions across teams, tools, and decisions.", color: "group-hover:bg-jade" },
-  { index: "02", title: "AI-Powered Ops", copy: "Apply intelligence where context matters—not where theatre sells.", color: "group-hover:bg-apricot" },
-  { index: "03", title: "System Integration", copy: "Connect fragmented tools into one observable operating layer.", color: "group-hover:bg-cobalt group-hover:text-primary-foreground" },
-  { index: "04", title: "Custom Automation", copy: "Build the missing logic around the way your business actually works.", color: "group-hover:bg-coral group-hover:text-primary-foreground" },
-];
 const stages = ["Discover", "Trace", "Reduce", "Design", "Build", "Control", "Handoff"];
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
-    { title: "Aoki Labs — Private Automation Systems" },
-    { name: "description", content: "Aoki Labs engineers private automation for the work your team should never have to repeat." },
-    { property: "og:title", content: "Aoki Labs — Private Automation Systems" },
-    { property: "og:description", content: "Repetition is a systems problem. We engineer private automation built to run and designed to leave." },
+    { title: "Aoki Labs — Private Ecosystems & Bespoke Infrastructure" },
+    { name: "description", content: positioning },
+    { property: "og:title", content: "Aoki Labs — Private Ecosystems & Bespoke Infrastructure" },
+    { property: "og:description", content: positioning },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -30,9 +25,9 @@ function Homepage() {
         <div className="flex flex-col justify-between border-b border-border p-5 md:p-8 lg:border-b-0 lg:border-r">
           <div className="flex justify-between gap-3 font-mono text-[8px] font-semibold text-muted-foreground sm:text-[9px]"><span>REPETITION / 001</span><span className="text-right">INPUT ACTIVE</span></div>
           <div className="py-16 lg:py-24">
-            <p className="font-mono text-[10px] font-semibold uppercase text-cobalt">Private automation systems / Aoki Labs</p>
+            <p className="font-mono text-[10px] font-semibold uppercase text-cobalt">Private ecosystems / Creative technology / Aoki Labs</p>
             <h1 className="signal-in mt-8 max-w-5xl font-display text-[clamp(3.15rem,9.5vw,9.5rem)] font-semibold uppercase leading-[0.82]">Repetition is a <span className="text-coral">systems</span> problem.</h1>
-            <p className="mt-10 max-w-xl text-lg leading-relaxed md:text-xl">We engineer private automation for the work your team should never have to repeat.</p>
+            <p className="mt-10 max-w-xl text-lg leading-relaxed md:text-xl">{positioning}</p>
           </div>
           <div className="flex items-center justify-between border-t border-border pt-5 font-mono text-[9px]"><span>SCROLL TO TRACE THE LOOP</span><span>↓ 07 STATES</span></div>
         </div>
@@ -49,7 +44,7 @@ function Homepage() {
           <div className="border-b border-border p-5 md:p-8 lg:border-b-0 lg:border-r">
             <p className="font-mono text-[9px] font-semibold text-coral">02 / RAW INPUT</p>
             <h2 className="mt-8 font-display text-5xl font-semibold uppercase leading-[.88] md:text-7xl">Eight tasks.<br />One drag.</h2>
-            <p className="mt-8 max-w-sm leading-relaxed">Unstructured work compounds. Every handoff adds delay, every copy creates risk, every repeat drains attention.</p>
+            <p className="mt-8 max-w-sm leading-relaxed">Enterprise friction is architectural. Disconnected data, brittle dependencies, and fragmented control compound across every node of an operation.</p>
           </div>
           <div className="grid place-items-center">
             <FrictionMatrix />
@@ -60,13 +55,13 @@ function Homepage() {
       <section className="border-b border-border">
         <div className="flex flex-col justify-between gap-8 border-b border-border p-5 md:flex-row md:items-end md:p-8">
           <div><p className="font-mono text-[9px] font-semibold text-jade">03 / STRUCTURE → AUTOMATION</p><h2 className="mt-6 font-display text-5xl font-semibold uppercase md:text-7xl">The Aoki Approach</h2></div>
-          <p className="max-w-md leading-relaxed">Four coordinated subsystems. One controlled operating layer.</p>
+          <p className="max-w-md leading-relaxed">Four engineering disciplines. One private ecosystem—from distributed infrastructure to intelligence and novel interaction interfaces.</p>
         </div>
         <div className="grid md:grid-cols-2">
           {systems.map((system) => (
             <article key={system.title} className={`group min-h-72 border-b border-border p-6 transition-colors duration-300 md:border-r md:p-8 ${system.color}`}>
               <div className="flex justify-between font-mono text-[9px] font-semibold"><span>SUBSYSTEM / {system.index}</span><span className="transition-transform group-hover:rotate-45">↗</span></div>
-              <h3 className="mt-20 font-display text-3xl font-semibold uppercase md:text-4xl">{system.title}</h3>
+              <h3 className="mt-20 break-words font-display text-3xl font-semibold uppercase md:text-4xl">{system.title}</h3>
               <p className="mt-5 max-w-md text-sm leading-relaxed opacity-75">{system.copy}</p>
             </article>
           ))}
@@ -78,7 +73,7 @@ function Homepage() {
           <div className="border-b border-primary-foreground/30 p-5 md:p-8 lg:border-b-0 lg:border-r">
             <p className="font-mono text-[9px] font-semibold">04 / 30-DAY EXIT PLAN</p>
             <h2 className="mt-10 font-display text-5xl font-semibold uppercase leading-[.88] md:text-7xl">Built to run.<br /><span className="text-apricot">Designed to leave.</span></h2>
-            <p className="mt-8 max-w-sm leading-relaxed opacity-80">Your system should outlive our involvement. The final stage is not dependence. It is confidence.</p>
+            <p className="mt-8 max-w-sm leading-relaxed opacity-80">Architecture, deployment, observability, and operational knowledge belong to you. We engineer for continuity—not permanent dependence on the lab.</p>
           </div>
           <ol className="divide-y divide-primary-foreground/30">
             {stages.map((stage, index) => (
@@ -97,7 +92,7 @@ function Homepage() {
         <div className="flex min-h-[68vh] flex-col justify-center">
           <h2 className="max-w-6xl font-display text-[clamp(4rem,11vw,10rem)] font-semibold uppercase leading-[.82]">What do you repeat every day?</h2>
           <div className="mt-12 flex flex-col items-start justify-between gap-10 border-t border-foreground/30 pt-8 md:flex-row md:items-end">
-            <p className="max-w-md text-lg leading-relaxed">Start with the friction. Leave with a system your team owns.</p>
+            <p className="max-w-md text-lg leading-relaxed">Bring the operational complexity. Leave with a private ecosystem engineered around your business—and owned by your team.</p>
             <Link to="/contact" className="group flex items-center gap-5 font-mono text-[11px] font-bold"><span className="flex size-14 items-center justify-center bg-coral text-primary-foreground transition-transform group-hover:rotate-45">↗</span>START WITH A PROBLEM ↗</Link>
           </div>
         </div>

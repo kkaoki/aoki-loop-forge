@@ -30,9 +30,9 @@ export function PageShell({
           <p className="font-mono text-[10px] font-semibold text-muted-foreground">{index} / AOKI LABS</p>
           <div className={`mt-5 h-2 w-2 ${accentClass}`} />
         </aside>
-        <div className="min-h-[65vh] px-5 py-12 md:px-10 md:py-20 lg:px-16">
+        <div className="min-h-[65vh] min-w-0 px-5 py-12 md:px-10 md:py-20 lg:px-16">
           <p className="font-mono text-[10px] font-semibold uppercase text-muted-foreground">{eyebrow}</p>
-          <h1 className="mt-7 max-w-5xl font-display text-[clamp(3.5rem,10vw,9rem)] font-semibold uppercase leading-[0.82] text-foreground">
+          <h1 className="mt-7 max-w-5xl break-words font-display text-5xl font-semibold uppercase leading-[0.82] text-foreground md:text-7xl xl:text-9xl">
             {title}
           </h1>
           <p className="mt-10 max-w-2xl text-lg leading-relaxed text-foreground md:text-xl">{intro}</p>
@@ -40,7 +40,7 @@ export function PageShell({
         </div>
       </section>
       <footer className="mx-auto flex max-w-[1600px] flex-col justify-between gap-4 border-x border-t border-border px-5 py-6 font-mono text-[9px] text-muted-foreground md:flex-row md:px-8">
-        <span>INDEPENDENT CREATIVE TECHNOLOGY / 2026</span>
+        <span>CREATIVE TECHNOLOGY / PRIVATE ECOSYSTEM ENGINEERING / 2026</span>
         <div className="flex flex-wrap gap-4">
           <Link to="/privacy">PRIVACY</Link>
           <Link to="/terms">TERMS</Link>
