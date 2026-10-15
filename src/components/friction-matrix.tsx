@@ -3,14 +3,14 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "./ui/button";
 
 const processes = [
-  { index: "01", label: "DATA ENTRY", tag: "[LATENCY: HIGH]" },
-  { index: "02", label: "DOCUMENTS", tag: "[HUMAN_TOUCHPOINTS: 14]" },
-  { index: "03", label: "SPREADSHEETS", tag: "[ERRORS: COMPOUNDING]" },
-  { index: "04", label: "REPORTING", tag: "[CYCLE_TIME: 6H]" },
-  { index: "05", label: "CLIENT UPDATES", tag: "[LATENCY: 2D]" },
-  { index: "06", label: "ADDRESSING", tag: "[MISROUTES: RECURRING]" },
-  { index: "07", label: "SCHEDULING", tag: "[CONFLICTS: DAILY]" },
-  { index: "08", label: "HANDOFFS", tag: "[CONTEXT_LOSS: 40%]" },
+  { index: "01", label: "DATA SILOS", tag: "[STATE: FRAGMENTED]" },
+  { index: "02", label: "DOCUMENT REASONING", tag: "[CONTEXT: UNSTRUCTURED]" },
+  { index: "03", label: "DISTRIBUTED STATE", tag: "[DRIFT: COMPOUNDING]" },
+  { index: "04", label: "COMPLIANCE AUDITS", tag: "[EVIDENCE: DISCONNECTED]" },
+  { index: "05", label: "EDGE SIGNALS", tag: "[LATENCY: HIGH]" },
+  { index: "06", label: "COMMAND ROUTING", tag: "[MISROUTES: RECURRING]" },
+  { index: "07", label: "PLATFORM DEPENDENCIES", tag: "[CONTRACTS: BRITTLE]" },
+  { index: "08", label: "SYSTEM HANDOFFS", tag: "[CONTEXT: LOST]" },
 ];
 
 export function FrictionMatrix() {
