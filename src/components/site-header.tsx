@@ -3,8 +3,9 @@ import logoAsset from "../assets/aoki-labs-logo.svg.asset.json";
 
 const links = [
   { label: "METHOD", to: "/how-it-works" as const },
-  { label: "SYSTEMS", to: "/services" as const },
+  { label: "ARCHITECTURE", to: "/services" as const },
   { label: "CONTROL", to: "/security" as const },
+  { label: "PILOT", to: "/contact" as const },
   { label: "ABOUT", to: "/" as const },
 ];
 
@@ -34,7 +35,7 @@ export function SiteHeader() {
           to="/contact"
           className="justify-self-end border-b border-coral pb-1 font-mono text-[10px] font-bold text-foreground transition-colors hover:text-coral md:text-[11px]"
         >
-          SHOW US THE LOOP ↗
+          BOOK A PILOT ↗
         </Link>
 
         <nav aria-label="Mobile navigation" className="col-span-2 flex gap-5 overflow-x-auto border-t border-border py-3 md:hidden">

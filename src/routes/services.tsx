@@ -36,7 +36,7 @@ function Services() {
       </div>
       <div className="mt-16 flex flex-col justify-between gap-8 border-t border-border pt-8 md:flex-row md:items-end">
         <p className="max-w-lg font-display text-3xl font-semibold uppercase md:text-5xl">Complex operations deserve purpose-built architecture.</p>
-        <Link to="/contact" className="w-fit border-b-2 border-coral pb-2 font-mono text-[10px] font-bold">SHOW US THE LOOP ↗</Link>
+        <Link to="/contact" className="w-fit border-b-2 border-coral pb-2 font-mono text-[10px] font-bold">BOOK A PILOT ↗</Link>
       </div>
     </PageShell>
   );
