@@ -23,11 +23,16 @@ function Homepage() {
     <main className="mx-auto max-w-[1600px] overflow-hidden border-x border-border">
       <section className="grid min-h-[calc(100vh-5rem)] border-b border-border lg:grid-cols-[1.08fr_.92fr]">
         <div className="flex flex-col justify-between border-b border-border p-5 md:p-8 lg:border-b-0 lg:border-r">
-          <div className="flex justify-between gap-3 font-mono text-[8px] font-semibold text-muted-foreground sm:text-[9px]"><span>REPETITION / 001</span><span className="text-right">INPUT ACTIVE</span></div>
+          <div className="flex justify-between gap-3 font-mono text-[8px] font-semibold text-muted-foreground sm:text-[9px]"><span>PRIVATE AI INFRASTRUCTURE / 001</span><span className="text-right">INPUT ACTIVE</span></div>
           <div className="py-16 lg:py-24">
-            <p className="font-mono text-[10px] font-semibold uppercase text-cobalt">Private ecosystems / Creative technology / Aoki Labs</p>
-            <h1 className="signal-in mt-8 max-w-5xl font-display text-[clamp(3.15rem,9.5vw,9.5rem)] font-semibold uppercase leading-[0.82]">Repetition is a <span className="text-coral">systems</span> problem.</h1>
-            <p className="mt-10 max-w-xl text-lg leading-relaxed md:text-xl">{positioning}</p>
+            <p className="font-mono text-[10px] font-semibold uppercase text-cobalt">Private AI infrastructure / Aoki Labs</p>
+            <h1 className="signal-in mt-8 max-w-5xl font-display text-[clamp(3.15rem,9.5vw,9.5rem)] font-semibold uppercase leading-[0.82]">AI that <span className="text-coral">never leaves</span> your cloud.</h1>
+            <p className="mt-10 max-w-xl text-lg leading-relaxed md:text-xl">We build private, single-tenant AI inside your own AWS or Azure environment. No public AI APIs. You hold the keys.</p>
+            <div className="mt-10 flex flex-wrap items-center gap-6">
+              <Link to="/contact" className="group flex items-center gap-4 bg-coral px-6 py-4 font-mono text-[11px] font-bold text-primary-foreground transition-colors hover:bg-foreground">BOOK A PILOT<span className="transition-transform group-hover:rotate-45">↗</span></Link>
+              <Link to="/security" className="border-b border-foreground/40 pb-1 font-mono text-[10px] font-semibold text-muted-foreground transition-colors hover:text-coral">REQUEST THE SECURITY OVERVIEW</Link>
+            </div>
+            <p className="mt-8 font-mono text-[9px] font-semibold text-muted-foreground">SINGLE-TENANT / YOUR VPC / YOUR KEYS / ZERO DATA RETENTION OUTSIDE YOUR PERIMETER</p>
           </div>
           <div className="flex items-center justify-between border-t border-border pt-5 font-mono text-[9px]"><span>SCROLL TO TRACE THE LOOP</span><span>↓ 07 STATES</span></div>
         </div>
