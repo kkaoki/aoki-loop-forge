@@ -16,5 +16,5 @@
 - Keep the Loop Breaker as an isolated frontend simulation with Framer Motion and reduced-motion support, so brand animation cannot imply real data processing.
 - Keep the hero System Matrix as a viewport-paused, reduced-motion-aware frontend demo; never represent its synthetic stream as connected infrastructure.
 
-- Keep process automation states inside the original eight grid cells rather than replacing the grid, so interaction preserves context and geometry.
+- Share the `AccessTrace` component between the homepage control section and /security, so both pages describe the same four-node data path without duplicated markup.
 - Share core capability definitions between the homepage and services page so service positioning stays consistent without duplicated copy.

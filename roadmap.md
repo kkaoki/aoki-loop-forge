@@ -30,3 +30,8 @@
 
 - [x] Remove the shared bottom telemetry bar
 - [x] Verify consent bar placement and page bottoms after removal
+
+- [x] Replace the friction stack with 01 THE BLOCKER rows
+- [x] Build 02 ARCHITECTURE sovereign stack with animated connectors and four capability cards
+- [x] Add 03 CONTROL section reusing the shared access trace with ACCESS/EVIDENCE/EXIT rows
+- [x] Extract AccessTrace and reuse it on /security; delete the retired friction-matrix component

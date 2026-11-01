@@ -1,10 +1,30 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LoopBreaker } from "../components/loop-breaker";
 import { SystemMatrix } from "../components/system-matrix";
-import { FrictionMatrix } from "../components/friction-matrix";
+import { AccessTrace } from "../components/access-trace";
+import { SovereignStack } from "../components/sovereign-stack";
 import { capabilities as systems, positioning } from "../lib/capabilities";
 
 const stages = ["Discover", "Trace", "Reduce", "Design", "Build", "Control", "Handoff"];
+
+const blockers = [
+  { name: "Blocked", copy: "Security review stops the project before it starts." },
+  { name: "Unmanaged", copy: "Staff use public tools anyway, outside any control." },
+  { name: "Stuck", copy: "The work that AI could take off the team stays manual." },
+];
+
+const stackCards = [
+  { label: "CAPABILITY / 01", title: "Private inference", copy: "An open model served on GPU nodes you control." },
+  { label: "CAPABILITY / 02", title: "PII redaction first", copy: "Sensitive fields are removed before text reaches the model." },
+  { label: "CAPABILITY / 03", title: "Local knowledge layer", copy: "Retrieval runs on a vector database inside your perimeter." },
+  { label: "CAPABILITY / 04", title: "Your keys", copy: "Your KMS holds the root encryption keys." },
+];
+
+const controlRows = [
+  { label: "ACCESS", copy: "Just-in-time, short-lived, approved by you." },
+  { label: "EVIDENCE", copy: "Every session recorded and reviewable." },
+  { label: "EXIT", copy: "Credentials and control transfer to your team." },
+];
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -42,24 +62,63 @@ function Homepage() {
         </div>
       </section>
 
-      <LoopBreaker />
-
       <section className="border-b border-border">
         <div className="grid lg:grid-cols-[.38fr_1fr]">
           <div className="border-b border-border p-5 md:p-8 lg:border-b-0 lg:border-r">
-            <p className="font-mono text-[9px] font-semibold text-coral">02 / RAW INPUT</p>
-            <h2 className="mt-8 font-display text-5xl font-semibold uppercase leading-[.88] md:text-7xl">Eight tasks.<br />One drag.</h2>
-            <p className="mt-8 max-w-sm leading-relaxed">Enterprise friction is architectural. Disconnected data, brittle dependencies, and fragmented control compound across every node of an operation.</p>
+            <p className="font-mono text-[9px] font-semibold text-coral">01 / THE BLOCKER</p>
+            <h2 className="mt-8 font-display text-5xl font-semibold uppercase leading-[.88] md:text-7xl">Your client data was never meant for a shared API.</h2>
+            <p className="mt-8 max-w-sm leading-relaxed">Contracts, case files and account records cannot be pasted into someone else&rsquo;s model. So most regulated teams either block AI or use it quietly and hope nobody asks. Both cost you.</p>
           </div>
-          <div className="grid place-items-center">
-            <FrictionMatrix />
-          </div>
+          <ol className="divide-y divide-border">
+            {blockers.map((blocker, index) => (
+              <li key={blocker.name} className="grid gap-2 px-5 py-8 md:grid-cols-[64px_260px_1fr] md:items-baseline md:gap-6 md:px-8">
+                <span className="font-mono text-[9px] font-semibold text-muted-foreground">0{index + 1}</span>
+                <span className="font-display text-3xl font-semibold uppercase md:text-5xl">{blocker.name}</span>
+                <p className="max-w-md leading-relaxed">{blocker.copy}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <LoopBreaker />
+
+      <section className="border-b border-border">
+        <div className="flex flex-col justify-between gap-8 border-b border-border p-5 md:flex-row md:items-end md:p-8">
+          <div><p className="font-mono text-[9px] font-semibold text-jade">02 / ARCHITECTURE</p><h2 className="mt-6 font-display text-5xl font-semibold uppercase leading-[.88] md:text-7xl">Sovereign by design.</h2></div>
+          <p className="max-w-md leading-relaxed">One standard stack, deployed as code into your cloud. Your applications call it like any other AI API. Nothing leaves.</p>
+        </div>
+        <SovereignStack />
+        <div className="grid border-t border-border sm:grid-cols-2 xl:grid-cols-4">
+          {stackCards.map((card) => (
+            <div key={card.label} className="min-h-44 border-b border-r border-border p-5 md:p-7">
+              <p className="font-mono text-[9px] font-semibold text-muted-foreground">{card.label}</p>
+              <h3 className="mt-10 break-words font-display text-2xl font-semibold uppercase leading-tight md:text-3xl">{card.title}</h3>
+              <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">{card.copy}</p>
+            </div>
+          ))}
         </div>
       </section>
 
       <section className="border-b border-border">
         <div className="flex flex-col justify-between gap-8 border-b border-border p-5 md:flex-row md:items-end md:p-8">
-          <div><p className="font-mono text-[9px] font-semibold text-jade">03 / STRUCTURE → AUTOMATION</p><h2 className="mt-6 font-display text-5xl font-semibold uppercase md:text-7xl">The Aoki Approach</h2></div>
+          <div><p className="font-mono text-[9px] font-semibold text-coral">03 / CONTROL</p><h2 className="mt-6 font-display text-5xl font-semibold uppercase leading-[.88] md:text-7xl">Control is the feature.</h2></div>
+          <p className="max-w-md leading-relaxed">We do not keep a standing login to your environment. When our engineers need in, you approve it, it is short-lived, and the session is recorded.</p>
+        </div>
+        <AccessTrace />
+        <div className="grid border-t border-border sm:grid-cols-3">
+          {controlRows.map((row) => (
+            <div key={row.label} className="min-h-36 border-b border-r border-border p-5 md:p-7">
+              <p className="font-mono text-[9px] font-semibold text-jade">{row.label}</p>
+              <p className="mt-8 max-w-xs font-display text-xl font-semibold uppercase leading-snug md:text-2xl">{row.copy}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-b border-border">
+        <div className="flex flex-col justify-between gap-8 border-b border-border p-5 md:flex-row md:items-end md:p-8">
+          <div><p className="font-mono text-[9px] font-semibold text-jade">04 / STRUCTURE → AUTOMATION</p><h2 className="mt-6 font-display text-5xl font-semibold uppercase md:text-7xl">The Aoki Approach</h2></div>
           <p className="max-w-md leading-relaxed">Four engineering disciplines. One private ecosystem—from distributed infrastructure to intelligence and novel interaction interfaces.</p>
         </div>
         <div className="grid md:grid-cols-2">
@@ -76,7 +135,7 @@ function Homepage() {
       <section className="border-b border-border bg-cobalt text-primary-foreground">
         <div className="grid lg:grid-cols-[.4fr_1fr]">
           <div className="border-b border-primary-foreground/30 p-5 md:p-8 lg:border-b-0 lg:border-r">
-            <p className="font-mono text-[9px] font-semibold">04 / 30-DAY EXIT PLAN</p>
+            <p className="font-mono text-[9px] font-semibold">05 / 30-DAY EXIT PLAN</p>
             <h2 className="mt-10 font-display text-5xl font-semibold uppercase leading-[.88] md:text-7xl">Built to run.<br /><span className="text-apricot">Designed to leave.</span></h2>
             <p className="mt-8 max-w-sm leading-relaxed opacity-80">Architecture, deployment, observability, and operational knowledge belong to you. We engineer for continuity—not permanent dependence on the lab.</p>
           </div>
@@ -93,7 +152,7 @@ function Homepage() {
       </section>
 
       <section className="relative min-h-[82vh] overflow-hidden bg-apricot p-5 md:p-8">
-        <div className="flex justify-between font-mono text-[9px] font-semibold"><span>05 / CONTROL → CONFIDENCE → HANDOFF</span><span>OUTPUT READY</span></div>
+        <div className="flex justify-between font-mono text-[9px] font-semibold"><span>06 / CONTROL → CONFIDENCE → HANDOFF</span><span>OUTPUT READY</span></div>
         <div className="flex min-h-[68vh] flex-col justify-center">
           <h2 className="max-w-6xl font-display text-[clamp(4rem,11vw,10rem)] font-semibold uppercase leading-[.82]">What do you repeat every day?</h2>
           <div className="mt-12 flex flex-col items-start justify-between gap-10 border-t border-foreground/30 pt-8 md:flex-row md:items-end">
