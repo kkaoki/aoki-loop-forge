@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { LegalDocument, type LegalSection } from "../components/legal-document";
 import { PageShell } from "../components/page-shell";
 import { AccessTrace } from "../components/access-trace";
-import { Button } from "../components/ui/button";
 
 export const Route = createFileRoute("/security")({
   head: () => ({ meta: [

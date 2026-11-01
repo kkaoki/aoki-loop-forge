@@ -29,9 +29,6 @@ export function AccessTrace() {
         <div className="border-b border-primary-foreground/20 p-5 md:border-b-0 md:border-r md:p-7"><p className="font-mono text-[9px]">ACTIVE NODE / {String(active + 1).padStart(2, "0")}</p><p className="mt-8 font-display text-2xl font-semibold uppercase text-apricot">{selected?.status}</p></div>
         <p className="p-5 text-lg leading-relaxed md:p-7">{selected?.detail}</p>
       </div>
-      <div className="grid border-t border-border sm:grid-cols-2">
-        {[{ label: "PERMISSION", value: "Explicit, scoped, revocable" }, { label: "MOVEMENT", value: "Purpose-bound and traceable" }, { label: "FAILURE", value: "Visible, contained, recoverable" }, { label: "HANDOFF", value: "Credentials and control transferred" }].map(item => <div key={item.label} className="min-h-32 border-b border-r border-border p-5"><p className="font-mono text-[9px] text-muted-foreground">{item.label}</p><p className="mt-8 font-display text-xl font-semibold uppercase">{item.value}</p></div>)}
-      </div>
     </div>
   );
 }
