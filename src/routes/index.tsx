@@ -3,9 +3,7 @@ import { LoopBreaker } from "../components/loop-breaker";
 import { SystemMatrix } from "../components/system-matrix";
 import { AccessTrace } from "../components/access-trace";
 import { SovereignStack } from "../components/sovereign-stack";
-import { capabilities as systems, positioning } from "../lib/capabilities";
-
-const stages = ["Discover", "Trace", "Reduce", "Design", "Build", "Control", "Handoff"];
+import { positioning } from "../lib/capabilities";
 
 const blockers = [
   { name: "Blocked", copy: "Security review stops the project before it starts." },
@@ -24,6 +22,19 @@ const controlRows = [
   { label: "ACCESS", copy: "Just-in-time, short-lived, approved by you." },
   { label: "EVIDENCE", copy: "Every session recorded and reviewable." },
   { label: "EXIT", copy: "Credentials and control transfer to your team." },
+];
+
+const fitRows = [
+  { name: "Document intelligence", copy: "Read, extract and compare across contracts, filings and case files." },
+  { name: "Decision support", copy: "Summaries and drafts with personal data scrubbed before the model sees it." },
+  { name: "Internal knowledge", copy: "Ask questions across your own documents without them leaving your cloud." },
+];
+
+const pilotColumns = [
+  { name: "Scope and access", days: "DAYS 1 TO 5", copy: "We map one workflow and agree access rules with your security team." },
+  { name: "Build the stack", days: "DAYS 6 TO 20", copy: "The stack is deployed as code inside your VPC." },
+  { name: "Connect the workflow", days: "DAYS 21 TO 32", copy: "One real workflow runs end to end against your live data." },
+  { name: "Security review", days: "DAYS 33 TO 45", copy: "Your team tests it, reviews the evidence, and decides." },
 ];
 
 export const Route = createFileRoute("/")({
@@ -118,46 +129,62 @@ function Homepage() {
 
       <section className="border-b border-border">
         <div className="flex flex-col justify-between gap-8 border-b border-border p-5 md:flex-row md:items-end md:p-8">
-          <div><p className="font-mono text-[9px] font-semibold text-jade">04 / STRUCTURE → AUTOMATION</p><h2 className="mt-6 font-display text-5xl font-semibold uppercase md:text-7xl">The Aoki Approach</h2></div>
-          <p className="max-w-md leading-relaxed">Four engineering disciplines. One private ecosystem—from distributed infrastructure to intelligence and novel interaction interfaces.</p>
+          <div><p className="font-mono text-[9px] font-semibold text-jade">04 / FIT</p><h2 className="mt-6 font-display text-5xl font-semibold uppercase leading-[.88] md:text-7xl">Built for regulated work.</h2></div>
+          <p className="max-w-md leading-relaxed">We work with mid-market US financial services firms and legal technology teams, where the data cannot leave and the answer still has to be fast.</p>
         </div>
-        <div className="grid md:grid-cols-2">
-          {systems.map((system) => (
-            <article key={system.title} className={`group min-h-72 border-b border-border p-6 transition-colors duration-300 md:border-r md:p-8 ${system.color}`}>
-              <div className="flex justify-between font-mono text-[9px] font-semibold"><span>SUBSYSTEM / {system.index}</span><span className="transition-transform group-hover:rotate-45">↗</span></div>
-              <h3 className="mt-20 break-words font-display text-3xl font-semibold uppercase md:text-4xl">{system.title}</h3>
-              <p className="mt-5 max-w-md text-sm leading-relaxed opacity-75">{system.copy}</p>
-            </article>
+        <ol className="divide-y divide-border">
+          {fitRows.map((row, index) => (
+            <li key={row.name} className="grid gap-2 px-5 py-8 md:grid-cols-[64px_minmax(0,1.05fr)_minmax(0,1fr)] md:items-baseline md:gap-6 md:px-8">
+              <span className="font-mono text-[9px] font-semibold text-muted-foreground">0{index + 1}</span>
+              <span className="font-display text-3xl font-semibold uppercase md:text-5xl lg:text-6xl">{row.name}</span>
+              <p className="max-w-md leading-relaxed">{row.copy}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
       <section className="border-b border-border bg-cobalt text-primary-foreground">
-        <div className="grid lg:grid-cols-[.4fr_1fr]">
-          <div className="border-b border-primary-foreground/30 p-5 md:p-8 lg:border-b-0 lg:border-r">
-            <p className="font-mono text-[9px] font-semibold">05 / 30-DAY EXIT PLAN</p>
-            <h2 className="mt-10 font-display text-5xl font-semibold uppercase leading-[.88] md:text-7xl">Built to run.<br /><span className="text-apricot">Designed to leave.</span></h2>
-            <p className="mt-8 max-w-sm leading-relaxed opacity-80">Architecture, deployment, observability, and operational knowledge belong to you. We engineer for continuity—not permanent dependence on the lab.</p>
+        <div className="flex flex-col justify-between gap-8 border-b border-primary-foreground/30 p-5 md:flex-row md:items-end md:p-8">
+          <div><p className="font-mono text-[9px] font-semibold">05 / START SMALL</p><h2 className="mt-6 font-display text-5xl font-semibold uppercase leading-[.88] md:text-7xl">45 days. One workflow. Your VPC.</h2></div>
+          <p className="max-w-md leading-relaxed opacity-80">A fixed-scope paid pilot. We deploy the stack inside your cloud, run one real workflow, and give your security team everything they need to test it. Then you decide.</p>
+        </div>
+        <div className="grid border-b border-primary-foreground/30 sm:grid-cols-2 xl:grid-cols-4">
+          {pilotColumns.map((column, index) => (
+            <div key={column.name} className="min-h-64 border-b border-r border-primary-foreground/30 p-5 md:p-7">
+              <div className="flex justify-between font-mono text-[9px] font-semibold"><span>0{index + 1}</span><span>{column.days}</span></div>
+              <h3 className="mt-14 break-words font-display text-2xl font-semibold uppercase leading-tight md:text-3xl">{column.name}</h3>
+              <p className="mt-4 max-w-xs text-sm leading-relaxed opacity-75">{column.copy}</p>
+            </div>
+          ))}
+        </div>
+        <div className="flex flex-col items-start justify-between gap-6 p-5 md:flex-row md:items-center md:p-8">
+          <p className="font-mono text-[9px] font-semibold">FIXED SCOPE / PAID PILOT / THEN YOU DECIDE</p>
+          <Link to="/contact" className="group flex items-center gap-4 bg-coral px-6 py-4 font-mono text-[11px] font-bold text-primary-foreground transition-colors hover:bg-foreground">BOOK A PILOT<span className="transition-transform group-hover:rotate-45">↗</span></Link>
+        </div>
+      </section>
+
+      <section className="border-b border-border">
+        <div className="grid lg:grid-cols-[.38fr_1fr]">
+          <div className="border-b border-border p-5 md:p-8 lg:border-b-0 lg:border-r">
+            <p className="font-mono text-[9px] font-semibold text-cobalt">06 / COMPLIANCE</p>
+            <h2 className="mt-8 font-display text-5xl font-semibold uppercase leading-[.88] md:text-7xl">Built to run inside your audited boundary.</h2>
           </div>
-          <ol className="divide-y divide-primary-foreground/30">
-            {stages.map((stage, index) => (
-              <li key={stage} className="group grid grid-cols-[54px_1fr_auto] items-center gap-4 px-5 py-6 transition-colors hover:bg-primary-foreground hover:text-foreground md:grid-cols-[90px_1fr_auto] md:px-8">
-                <span className="font-mono text-[9px]">0{index+1}</span>
-                <span className="font-display text-2xl font-semibold uppercase md:text-4xl">{stage}</span>
-                <span className="font-mono text-[9px]">{index === 0 ? "DAY 01" : index === 6 ? "DAY 30" : `DAY ${String(index*5).padStart(2,"0")}`}</span>
-              </li>
-            ))}
-          </ol>
+          <div className="flex flex-col justify-between gap-10 p-5 md:p-8">
+            <p className="max-w-2xl text-lg leading-relaxed">The system runs inside the security perimeter you already audit, so your existing controls apply to it. The design is aligned with GLBA, NYDFS Part 500, PCI DSS v4.0 and ABA Model Rule 1.6.</p>
+            <Link to="/security" className="border-b border-foreground/40 pb-1 font-mono text-[9px] font-semibold text-muted-foreground transition-colors hover:text-coral">ALIGNED, NOT CERTIFIED. ASK FOR THE SECURITY OVERVIEW.</Link>
+          </div>
         </div>
       </section>
 
       <section className="relative min-h-[82vh] overflow-hidden bg-apricot p-5 md:p-8">
-        <div className="flex justify-between font-mono text-[9px] font-semibold"><span>06 / CONTROL → CONFIDENCE → HANDOFF</span><span>OUTPUT READY</span></div>
+        <div className="flex justify-between font-mono text-[9px] font-semibold"><span>07 / START</span><span>OUTPUT READY</span></div>
         <div className="flex min-h-[68vh] flex-col justify-center">
-          <h2 className="max-w-6xl font-display text-[clamp(4rem,11vw,10rem)] font-semibold uppercase leading-[.82]">What do you repeat every day?</h2>
+          <p className="font-mono text-[10px] font-semibold uppercase">BUILT TO RUN. YOURS TO KEEP.</p>
+          <h2 className="signal-in mt-6 max-w-6xl font-display text-[clamp(4rem,11vw,10rem)] font-semibold uppercase leading-[.82]">Book a pilot.</h2>
+          <p className="mt-10 max-w-xl text-lg leading-relaxed">Stay on managed operations or take it in-house. Either way, you hold the keys.</p>
           <div className="mt-12 flex flex-col items-start justify-between gap-10 border-t border-foreground/30 pt-8 md:flex-row md:items-end">
-            <p className="max-w-md text-lg leading-relaxed">Bring the operational complexity. Leave with a private ecosystem engineered around your business—and owned by your team.</p>
-            <Link to="/contact" className="group flex items-center gap-5 font-mono text-[11px] font-bold"><span className="flex size-14 items-center justify-center bg-coral text-primary-foreground transition-transform group-hover:rotate-45">↗</span>START WITH A PROBLEM ↗</Link>
+            <p className="max-w-md text-lg leading-relaxed">Tell us the workflow your team cannot send to a public AI. We will tell you if a 45-day pilot fits.</p>
+            <Link to="/contact" className="group flex items-center gap-5 font-mono text-[11px] font-bold"><span className="flex size-14 items-center justify-center bg-coral text-primary-foreground transition-transform group-hover:rotate-45">↗</span>BOOK A PILOT ↗</Link>
           </div>
         </div>
       </section>
