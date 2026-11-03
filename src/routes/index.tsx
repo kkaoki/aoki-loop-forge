@@ -3,9 +3,7 @@ import { LoopBreaker } from "../components/loop-breaker";
 import { SystemMatrix } from "../components/system-matrix";
 import { AccessTrace } from "../components/access-trace";
 import { SovereignStack } from "../components/sovereign-stack";
-import { capabilities as systems, positioning } from "../lib/capabilities";
-
-const stages = ["Discover", "Trace", "Reduce", "Design", "Build", "Control", "Handoff"];
+import { positioning } from "../lib/capabilities";
 
 const blockers = [
   { name: "Blocked", copy: "Security review stops the project before it starts." },
@@ -24,6 +22,19 @@ const controlRows = [
   { label: "ACCESS", copy: "Just-in-time, short-lived, approved by you." },
   { label: "EVIDENCE", copy: "Every session recorded and reviewable." },
   { label: "EXIT", copy: "Credentials and control transfer to your team." },
+];
+
+const fitRows = [
+  { name: "Document intelligence", copy: "Read, extract and compare across contracts, filings and case files." },
+  { name: "Decision support", copy: "Summaries and drafts with personal data scrubbed before the model sees it." },
+  { name: "Internal knowledge", copy: "Ask questions across your own documents without them leaving your cloud." },
+];
+
+const pilotColumns = [
+  { name: "Scope and access", days: "DAYS 1 TO 5", copy: "We map one workflow and agree access rules with your security team." },
+  { name: "Build the stack", days: "DAYS 6 TO 20", copy: "The stack is deployed as code inside your VPC." },
+  { name: "Connect the workflow", days: "DAYS 21 TO 32", copy: "One real workflow runs end to end against your live data." },
+  { name: "Security review", days: "DAYS 33 TO 45", copy: "Your team tests it, reviews the evidence, and decides." },
 ];
 
 export const Route = createFileRoute("/")({
