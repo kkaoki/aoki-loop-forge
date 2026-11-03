@@ -71,9 +71,9 @@ function Homepage() {
           </div>
           <ol className="divide-y divide-border">
             {blockers.map((blocker, index) => (
-              <li key={blocker.name} className="grid gap-2 px-5 py-8 md:grid-cols-[64px_260px_1fr] md:items-baseline md:gap-6 md:px-8">
+              <li key={blocker.name} className="grid gap-2 px-5 py-8 md:grid-cols-[64px_minmax(0,1.05fr)_minmax(0,1fr)] md:items-baseline md:gap-6 md:px-8">
                 <span className="font-mono text-[9px] font-semibold text-muted-foreground">0{index + 1}</span>
-                <span className="font-display text-3xl font-semibold uppercase md:text-5xl">{blocker.name}</span>
+                <span className="font-display text-3xl font-semibold uppercase md:text-5xl lg:text-6xl">{blocker.name}</span>
                 <p className="max-w-md leading-relaxed">{blocker.copy}</p>
               </li>
             ))}
