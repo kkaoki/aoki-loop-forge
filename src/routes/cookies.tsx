@@ -28,8 +28,8 @@ function Cookies() {
   return <PageShell index="07" eyebrow="Policy / Cookies" title="Small files. Clear purpose." intro="We use essential cookies to keep this website reliable. Optional categories stay off unless you choose them." accent="apricot">
     <LegalDocument documentId="AOKI-CKE-001" sections={sections}>
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border bg-apricot/40 p-5 md:p-8">
-        <p className="font-mono text-[9px] font-semibold">PREFERENCES / STORED ON THIS DEVICE</p>
-        <Button type="button" className="rounded-none bg-coral font-mono text-[9px] text-primary-foreground hover:bg-coral/90" onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_PREFERENCES))}>MANAGE PREFERENCES ↗</Button>
+        <p className="font-mono text-xs font-semibold">PREFERENCES / STORED ON THIS DEVICE</p>
+        <Button type="button" className="rounded-none bg-coral font-mono text-xs text-primary-foreground hover:bg-coral/90" onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_PREFERENCES))}>MANAGE PREFERENCES ↗</Button>
       </div>
     </LegalDocument>
   </PageShell>;

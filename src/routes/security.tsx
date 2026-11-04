@@ -27,7 +27,7 @@ function Security() {
     <LegalDocument documentId="AOKI-SEC-001" sections={sections}>
     <AccessTrace />
     <div className="grid border-t border-border sm:grid-cols-2">
-      {[{ label: "PERMISSION", value: "Explicit, scoped, revocable" }, { label: "MOVEMENT", value: "Purpose-bound and traceable" }, { label: "FAILURE", value: "Visible, contained, recoverable" }, { label: "HANDOFF", value: "Credentials and control transferred" }].map(item => <div key={item.label} className="min-h-32 border-b border-r border-border p-5"><p className="font-mono text-[9px] text-muted-foreground">{item.label}</p><p className="mt-8 font-display text-xl font-semibold uppercase">{item.value}</p></div>)}
+      {[{ label: "PERMISSION", value: "Explicit, scoped, revocable" }, { label: "MOVEMENT", value: "Purpose-bound and traceable" }, { label: "FAILURE", value: "Visible, contained, recoverable" }, { label: "HANDOFF", value: "Credentials and control transferred" }].map(item => <div key={item.label} className="min-h-32 border-b border-r border-border p-5"><p className="font-mono text-xs text-muted-foreground">{item.label}</p><p className="mt-8 font-display text-xl font-semibold uppercase">{item.value}</p></div>)}
     </div>
     </LegalDocument>
   </PageShell>;

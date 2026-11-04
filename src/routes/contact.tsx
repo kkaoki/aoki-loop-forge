@@ -53,12 +53,12 @@ function Contact() {
       <Field id="company" label="Company" error={errors.company}><Input id="company" value={fields.company} onChange={(e) => update("company", e.target.value)} maxLength={120} autoComplete="organization" disabled={busy} aria-invalid={Boolean(errors.company)} /></Field>
       <Field id="workflow" label="Workflow / Problem" error={errors.workflow}><Textarea id="workflow" value={fields.workflow} onChange={(e) => update("workflow", e.target.value)} maxLength={1500} rows={6} disabled={busy} aria-invalid={Boolean(errors.workflow)} placeholder="What repeats, who touches it, and where does it break?" /></Field>
       <Field id="additionalDetails" label="Additional Details / Optional" error={errors.additionalDetails}><Textarea id="additionalDetails" value={fields.additionalDetails} onChange={(e) => update("additionalDetails", e.target.value)} maxLength={2000} rows={4} disabled={busy} aria-invalid={Boolean(errors.additionalDetails)} /></Field>
-      <div className="grid gap-3 border-t border-border p-4 md:grid-cols-[1fr_auto] md:p-5"><FormStatus state={machine.state} message={machine.message} /><Button type="submit" disabled={busy} className="h-auto min-h-12 rounded-none bg-coral px-6 font-mono text-[10px] text-primary-foreground hover:bg-coral/90">{machine.state === "SUBMITTING" ? "SENDING…" : "SEND THE LOOP ↗"}</Button></div>
+      <div className="grid gap-3 border-t border-border p-4 md:grid-cols-[1fr_auto] md:p-5"><FormStatus state={machine.state} message={machine.message} /><Button type="submit" disabled={busy} className="h-auto min-h-12 rounded-none bg-coral px-6 font-mono text-xs text-primary-foreground hover:bg-coral/90">{machine.state === "SUBMITTING" ? "SENDING…" : "SEND THE LOOP ↗"}</Button></div>
     </form>
-    <a href="mailto:hello@aoki-labs.com" className="mt-6 inline-flex border-b border-foreground pb-1 font-mono text-[9px]">EMAIL INSTEAD / HELLO@AOKI-LABS.COM ↗</a>
+    <a href="mailto:hello@aoki-labs.com" className="mt-6 inline-flex border-b border-foreground pb-1 font-mono text-xs">EMAIL INSTEAD / HELLO@AOKI-LABS.COM ↗</a>
   </PageShell>;
 }
 
 function Field({ id, label, error, children }: { id: string; label: string; error?: string | undefined; children: React.ReactNode }) {
-  return <div className="border-b border-border p-4 sm:border-r md:p-5"><Label htmlFor={id} className="font-mono text-[9px] uppercase">{label}</Label><div className="mt-3 [&_input]:h-12 [&_input]:rounded-none [&_textarea]:rounded-none">{children}</div>{error && <p id={`${id}-error`} className="mt-2 text-xs text-coral">{error}</p>}</div>;
+  return <div className="border-b border-border p-4 sm:border-r md:p-5"><Label htmlFor={id} className="font-mono text-xs uppercase">{label}</Label><div className="mt-3 [&_input]:h-12 [&_input]:rounded-none [&_textarea]:rounded-none">{children}</div>{error && <p id={`${id}-error`} className="mt-2 text-xs text-coral">{error}</p>}</div>;
 }
