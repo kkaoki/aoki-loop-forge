@@ -19,11 +19,11 @@ function Method() {
     <PageShell index="01" eyebrow="Engineering method / 01—08" title="Architect the unknown." intro="Complexity is the starting material. We trace the enterprise ecosystem, test novel interactions, and engineer private software and infrastructure around the operational reality—not a prebuilt template." accent="cobalt">
       <div className="mt-16 grid border border-border bg-cobalt text-primary-foreground md:grid-cols-[.75fr_1.25fr]">
         <div className="border-b border-primary-foreground/30 p-6 md:border-b-0 md:border-r md:p-8">
-          <p className="font-mono text-[9px] font-semibold">30-DAY EXIT PLAN</p>
+          <p className="font-mono text-[9px] font-semibold">45-DAY PILOT PLAN</p>
           <p className="mt-16 font-display text-4xl font-semibold uppercase leading-[.9] md:text-6xl">Built to run.<br /><span className="text-apricot">Designed to leave.</span></p>
         </div>
-        <div className="grid grid-cols-3 divide-x divide-primary-foreground/30">
-          {[{ label: "DISCOVER", range: "01—06" }, { label: "ENGINEER", range: "09—25" }, { label: "HANDOFF", range: "30" }].map((phase) => <div key={phase.label} className="flex min-h-48 flex-col justify-between p-4 md:p-6"><span className="font-mono text-[8px]">DAYS / {phase.range}</span><span className="font-display text-[clamp(12px,2vw,24px)] font-semibold uppercase">{phase.label}</span></div>)}
+        <div className="grid grid-cols-2 md:grid-cols-4">
+          {[{ label: "SCOPE AND ACCESS", range: "01—05" }, { label: "BUILD THE STACK", range: "06—20" }, { label: "CONNECT THE WORKFLOW", range: "21—32" }, { label: "SECURITY REVIEW", range: "33—45" }].map((phase) => <div key={phase.label} className="flex min-h-48 flex-col justify-between border-b border-r border-primary-foreground/30 p-4 md:border-b-0 md:p-6"><span className="font-mono text-[8px]">DAYS / {phase.range}</span><span className="font-display text-[clamp(11px,1.6vw,20px)] font-semibold uppercase leading-tight">{phase.label}</span></div>)}
         </div>
       </div>
 
