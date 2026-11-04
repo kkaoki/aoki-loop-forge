@@ -5,14 +5,14 @@ const process = [
   { stage: "Discover", day: "01", action: "Define the operational objective, proprietary logic, hardware context, and constraints that architecture must respect.", artifact: "ENGINEERING BRIEF" },
   { stage: "Observe", day: "03", action: "Trace data flows, platform dependencies, human decisions, and edge-device interactions across the existing ecosystem.", artifact: "ECOSYSTEM TRACE" },
   { stage: "Reduce", day: "06", action: "Remove redundant dependencies and isolate the essential state transitions before adding intelligence or infrastructure.", artifact: "SYSTEM BOUNDARIES" },
-  { stage: "Architect", day: "09", action: "Design API contracts, data models, deployment boundaries, permission gates, and deterministic recovery paths.", artifact: "ARCHITECTURE MODEL" },
-  { stage: "Prototype", day: "13", action: "Validate critical assumptions with an end-to-end proof spanning software, reasoning engines, or spatial interfaces as required.", artifact: "TECHNICAL PROOF" },
-  { stage: "Build", day: "17", action: "Engineer bespoke software, integrate enterprise platforms, and instrument private infrastructure for controlled operation.", artifact: "DEPLOYABLE ECOSYSTEM" },
-  { stage: "Prove", day: "25", action: "Evaluate outputs, failure recovery, and operational behavior against agreed acceptance criteria and representative edge cases.", artifact: "VALIDATION EVIDENCE" },
-  { stage: "Handoff", day: "30", action: "Transfer source, deployment controls, architecture documentation, and the knowledge to operate the ecosystem independently.", artifact: "CUSTOMER OWNERSHIP" },
+  { stage: "Architect", day: "10", action: "Design API contracts, data models, deployment boundaries, permission gates, and deterministic recovery paths.", artifact: "ARCHITECTURE MODEL" },
+  { stage: "Prototype", day: "14", action: "Validate critical assumptions with an end-to-end proof spanning software, reasoning engines, or spatial interfaces as required.", artifact: "TECHNICAL PROOF" },
+  { stage: "Build", day: "20", action: "Engineer bespoke software, integrate enterprise platforms, and instrument private infrastructure for controlled operation.", artifact: "DEPLOYABLE ECOSYSTEM" },
+  { stage: "Prove", day: "32", action: "Run one real workflow end to end, evaluating outputs, failure recovery, and operational behavior against agreed acceptance criteria.", artifact: "VALIDATION EVIDENCE" },
+  { stage: "Handoff", day: "45", action: "Your security team tests the system and reviews the evidence, then source, deployment controls, and operational knowledge transfer to you.", artifact: "CUSTOMER OWNERSHIP" },
 ];
 
-export const Route = createFileRoute("/how-it-works")({ head: () => ({ meta: [{ title: "The 30-Day Ecosystem Engineering Method — Aoki Labs" }, { name: "description", content: "Aoki Labs' eight-stage engineering method: trace enterprise complexity, architect private infrastructure, validate bespoke systems, and transfer ownership." }, { property: "og:title", content: "The 30-Day Ecosystem Engineering Method — Aoki Labs" }, { property: "og:description", content: "From engineering brief to customer-owned ecosystem: eight stages of architecture, prototyping, deployment, and validation." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }), component: Method });
+export const Route = createFileRoute("/how-it-works")({ head: () => ({ meta: [{ title: "The 45-Day Pilot Method — Aoki Labs" }, { name: "description", content: "Aoki Labs' eight-stage 45-day pilot: map the workflow, deploy private infrastructure inside your cloud, run one real workflow, and transfer ownership." }, { property: "og:title", content: "The 45-Day Pilot Method — Aoki Labs" }, { property: "og:description", content: "From engineering brief to customer-owned ecosystem: eight stages of architecture, deployment, validation, and handoff across 45 days." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }), component: Method });
 
 function Method() {
   return (
