@@ -46,7 +46,7 @@ export function CookieConsent() {
 
   return (
     <aside aria-label="Cookie consent" className="cookie-consent fixed inset-x-3 z-50 mx-auto max-w-4xl border border-foreground bg-background shadow-lg md:inset-x-6">
-      <div className="flex items-center justify-between border-b border-border px-4 py-3 font-mono text-[9px] font-semibold">
+      <div className="flex items-center justify-between border-b border-border px-4 py-3 font-mono text-xs font-semibold">
         <span>COOKIE CONTROL / CONSENT REQUIRED</span><span>LOCAL / DEVICE</span>
       </div>
       <div className="p-4 md:p-5">
@@ -59,11 +59,11 @@ export function CookieConsent() {
           </div>
         )}
         <div className="mt-5 flex flex-wrap items-center gap-2">
-          <Button type="button" variant="outline" className="rounded-none border-foreground font-mono text-[9px]" onClick={() => save(defaults)}>REJECT OPTIONAL</Button>
-          <Button type="button" variant="outline" className="rounded-none border-foreground font-mono text-[9px]" onClick={() => setExpanded((value) => !value)} aria-expanded={expanded}>{expanded ? "HIDE OPTIONS" : "PREFERENCES"}</Button>
-          {expanded && <Button type="button" className="rounded-none bg-jade font-mono text-[9px] text-foreground hover:bg-jade/80" onClick={() => save(preferences)}>SAVE PREFERENCES</Button>}
-          <Button type="button" className="rounded-none bg-coral font-mono text-[9px] text-primary-foreground hover:bg-coral/90" onClick={() => save({ necessary: true, analytics: true, marketing: true })}>ACCEPT ALL</Button>
-          <Link to="/cookies" className="ml-auto font-mono text-[9px] underline underline-offset-4">COOKIE POLICY ↗</Link>
+          <Button type="button" variant="outline" className="rounded-none border-foreground font-mono text-xs" onClick={() => save(defaults)}>REJECT OPTIONAL</Button>
+          <Button type="button" variant="outline" className="rounded-none border-foreground font-mono text-xs" onClick={() => setExpanded((value) => !value)} aria-expanded={expanded}>{expanded ? "HIDE OPTIONS" : "PREFERENCES"}</Button>
+          {expanded && <Button type="button" className="rounded-none bg-jade font-mono text-xs text-foreground hover:bg-jade/80" onClick={() => save(preferences)}>SAVE PREFERENCES</Button>}
+          <Button type="button" className="rounded-none bg-coral font-mono text-xs text-primary-foreground hover:bg-coral/90" onClick={() => save({ necessary: true, analytics: true, marketing: true })}>ACCEPT ALL</Button>
+          <Link to="/cookies" className="ml-auto font-mono text-xs underline underline-offset-4">COOKIE POLICY ↗</Link>
         </div>
       </div>
     </aside>
@@ -72,5 +72,5 @@ export function CookieConsent() {
 
 function Preference({ label, detail, checked, disabled = false, onChange }: { label: string; detail: string; checked: boolean; disabled?: boolean; onChange: (checked: boolean) => void }) {
   const id = `cookie-${label.toLowerCase()}`;
-  return <div className="flex min-h-24 items-start justify-between gap-4 border-b border-r border-border p-4"><label htmlFor={id}><span className="block font-display text-base font-semibold uppercase">{label}</span><span className="mt-2 block font-mono text-[8px] text-muted-foreground">{detail}</span></label><Switch id={id} checked={checked} disabled={disabled} onCheckedChange={onChange} aria-label={`${label} cookies`} /></div>;
+  return <div className="flex min-h-24 items-start justify-between gap-4 border-b border-r border-border p-4"><label htmlFor={id}><span className="block font-display text-base font-semibold uppercase">{label}</span><span className="mt-2 block font-mono text-xs text-muted-foreground">{detail}</span></label><Switch id={id} checked={checked} disabled={disabled} onCheckedChange={onChange} aria-label={`${label} cookies`} /></div>;
 }

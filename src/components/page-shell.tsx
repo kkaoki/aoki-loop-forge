@@ -27,11 +27,11 @@ export function PageShell({
     <main className="min-h-[calc(100vh-5rem)]">
       <section className="mx-auto grid max-w-[1600px] border-x border-border lg:grid-cols-[minmax(180px,0.28fr)_1fr]">
         <aside className="border-b border-border p-5 lg:border-b-0 lg:border-r lg:p-8">
-          <p className="font-mono text-[10px] font-semibold text-muted-foreground">{index} / AOKI LABS</p>
+          <p className="font-mono text-xs font-semibold text-muted-foreground">{index} / AOKI LABS</p>
           <div className={`mt-5 h-2 w-2 ${accentClass}`} />
         </aside>
         <div className="min-h-[65vh] min-w-0 px-5 py-12 md:px-10 md:py-20 lg:px-16">
-          <p className="font-mono text-[10px] font-semibold uppercase text-muted-foreground">{eyebrow}</p>
+          <p className="font-mono text-xs font-semibold uppercase text-muted-foreground">{eyebrow}</p>
           <h1 className="mt-7 max-w-5xl break-words font-display text-5xl font-semibold uppercase leading-[0.82] text-foreground md:text-7xl xl:text-9xl">
             {title}
           </h1>
@@ -39,7 +39,7 @@ export function PageShell({
           {children}
         </div>
       </section>
-      <footer className="mx-auto flex max-w-[1600px] flex-col justify-between gap-4 border-x border-t border-border px-5 py-6 font-mono text-[9px] text-muted-foreground md:flex-row md:px-8">
+      <footer className="mx-auto flex max-w-[1600px] flex-col justify-between gap-4 border-x border-t border-border px-5 py-6 font-mono text-xs text-muted-foreground md:flex-row md:px-8">
         <span>CREATIVE TECHNOLOGY / PRIVATE ECOSYSTEM ENGINEERING / 2026</span>
         <div className="flex flex-wrap gap-4">
           <Link to="/privacy">PRIVACY</Link>
@@ -57,7 +57,7 @@ export function MetaGrid({ items }: { items: Array<{ label: string; value: strin
     <div className="mt-16 grid border-l border-t border-border sm:grid-cols-2 xl:grid-cols-3">
       {items.map((item) => (
         <div key={item.label} className="min-h-32 border-b border-r border-border p-5">
-          <p className="font-mono text-[9px] font-semibold text-muted-foreground">{item.label}</p>
+          <p className="font-mono text-xs font-semibold text-muted-foreground">{item.label}</p>
           <p className="mt-8 font-display text-xl font-semibold uppercase text-foreground">{item.value}</p>
         </div>
       ))}

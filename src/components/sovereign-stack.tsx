@@ -27,15 +27,15 @@ export function SovereignStack() {
   return (
     <div ref={ref} className="p-5 md:p-8">
       <div className="mx-auto max-w-4xl border border-foreground bg-ivory">
-        <div className="flex items-center justify-between border-b border-border p-4 font-mono text-[9px] font-semibold"><span>STACK / DEPLOYED AS CODE</span><span>SINGLE-TENANT</span></div>
+        <div className="flex items-center justify-between border-b border-border p-4 font-mono text-xs font-semibold"><span>STACK / DEPLOYED AS CODE</span><span>SINGLE-TENANT</span></div>
         {layers.map((layer, index) => (
           <div key={layer.label}>
             {index > 0 && <Connector active={active} reduced={reduced === true} />}
             <motion.div initial={{ opacity: 0, y: reduced ? 0 : 14 }} animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: reduced ? 0 : 14 }} transition={{ duration: reduced ? 0 : 0.5, delay: reduced ? 0 : index * 0.18 }} className="grid items-center gap-2 px-5 py-6 sm:grid-cols-[96px_1fr] md:px-7 md:py-8">
-              <span className="font-mono text-[9px] font-semibold text-muted-foreground">{layer.label}</span>
+              <span className="font-mono text-xs font-semibold text-muted-foreground">{layer.label}</span>
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
                 <h3 className="break-words font-display text-2xl font-semibold uppercase leading-[.9] md:text-4xl">{layer.name}</h3>
-                <span className="font-mono text-[9px] font-semibold text-jade">{layer.tag}</span>
+                <span className="font-mono text-xs font-semibold text-jade">{layer.tag}</span>
               </div>
             </motion.div>
           </div>

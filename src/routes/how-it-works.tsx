@@ -19,21 +19,21 @@ function Method() {
     <PageShell index="01" eyebrow="Engineering method / 01—08" title="Architect the unknown." intro="Complexity is the starting material. We trace the enterprise ecosystem, test novel interactions, and engineer private software and infrastructure around the operational reality—not a prebuilt template." accent="cobalt">
       <div className="mt-16 grid border border-border bg-cobalt text-primary-foreground md:grid-cols-[.75fr_1.25fr]">
         <div className="border-b border-primary-foreground/30 p-6 md:border-b-0 md:border-r md:p-8">
-          <p className="font-mono text-[9px] font-semibold">45-DAY PILOT PLAN</p>
+          <p className="font-mono text-xs font-semibold">45-DAY PILOT PLAN</p>
           <p className="mt-16 font-display text-4xl font-semibold uppercase leading-[.9] md:text-6xl">Built to run.<br /><span className="text-apricot">Designed to leave.</span></p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4">
-          {[{ label: "SCOPE AND ACCESS", range: "01—05" }, { label: "BUILD THE STACK", range: "06—20" }, { label: "CONNECT THE WORKFLOW", range: "21—32" }, { label: "SECURITY REVIEW", range: "33—45" }].map((phase) => <div key={phase.label} className="flex min-h-48 min-w-0 flex-col justify-between border-b border-r border-primary-foreground/30 p-3 md:border-b-0 md:p-4"><span className="font-mono text-[8px]">DAYS / {phase.range}</span><span className="break-words font-display text-[clamp(10px,0.95vw,12px)] font-semibold uppercase leading-[1.2]">{phase.label}</span></div>)}
+          {[{ label: "SCOPE AND ACCESS", range: "01—05" }, { label: "BUILD THE STACK", range: "06—20" }, { label: "CONNECT THE WORKFLOW", range: "21—32" }, { label: "SECURITY REVIEW", range: "33—45" }].map((phase) => <div key={phase.label} className="flex min-h-48 min-w-0 flex-col justify-between border-b border-r border-primary-foreground/30 p-3 md:border-b-0 md:p-4"><span className="font-mono text-xs">DAYS / {phase.range}</span><span className="break-words font-display text-[clamp(10px,0.95vw,12px)] font-semibold uppercase leading-[1.2]">{phase.label}</span></div>)}
         </div>
       </div>
 
       <ol className="mt-10 border-l border-t border-border">
         {process.map((item, index) => (
           <li key={item.stage} className="group grid border-b border-r border-border transition-colors hover:bg-apricot md:grid-cols-[100px_.8fr_1.3fr_.8fr]">
-            <div className="border-b border-border p-5 md:border-b-0 md:border-r"><span className="font-mono text-[10px] font-semibold">0{index + 1}</span></div>
+            <div className="border-b border-border p-5 md:border-b-0 md:border-r"><span className="font-mono text-xs font-semibold">0{index + 1}</span></div>
             <div className="border-b border-border p-5 md:border-b-0 md:border-r"><h2 className="font-display text-2xl font-semibold uppercase md:text-3xl">{item.stage}</h2></div>
             <div className="border-b border-border p-5 md:border-b-0 md:border-r"><p className="max-w-md text-sm leading-relaxed">{item.action}</p></div>
-            <div className="flex items-end justify-between p-5"><div><p className="font-mono text-[8px] text-muted-foreground">OUTPUT</p><p className="mt-3 font-mono text-[9px] font-semibold">{item.artifact}</p></div><span className="font-mono text-[9px]">DAY {item.day}</span></div>
+            <div className="flex items-end justify-between p-5"><div><p className="font-mono text-xs text-muted-foreground">OUTPUT</p><p className="mt-3 font-mono text-xs font-semibold">{item.artifact}</p></div><span className="font-mono text-xs">DAY {item.day}</span></div>
           </li>
         ))}
       </ol>

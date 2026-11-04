@@ -14,19 +14,19 @@ export function AccessTrace() {
 
   return (
     <div className="border-b border-border">
-      <div className="flex items-center justify-between border-b border-border p-4 font-mono text-[9px] font-semibold"><span>ARCHITECTURE / LIVE TRACE</span><span>ACCESS / MINIMISED</span></div>
+      <div className="flex items-center justify-between border-b border-border p-4 font-mono text-xs font-semibold"><span>ARCHITECTURE / LIVE TRACE</span><span>ACCESS / MINIMISED</span></div>
       <div className="relative grid md:grid-cols-4">
         <div className="flow-track absolute left-[12.5%] right-[12.5%] top-[72px] hidden h-px bg-foreground/25 md:block"><span /></div>
         {nodes.map((node, index) => (
           <Button key={node.name} type="button" variant="ghost" onClick={() => setActive(index)} aria-pressed={active === index} className={`group relative block h-auto min-h-52 whitespace-normal rounded-none border-b border-border p-5 text-left shadow-none transition-colors md:border-b-0 md:border-r ${active === index ? "bg-jade" : "bg-background hover:bg-apricot hover:text-foreground"}`}>
             <span className={`relative z-10 block size-5 border border-foreground ${active >= index ? "bg-coral" : "bg-background"}`} />
-            <span className="mt-12 block font-mono text-[8px] font-semibold">{node.label}</span>
+            <span className="mt-12 block font-mono text-xs font-semibold">{node.label}</span>
             <span className="mt-4 block font-display text-xl font-semibold uppercase leading-tight">{node.name}</span>
           </Button>
         ))}
       </div>
       <div className="grid border-t border-border bg-foreground text-primary-foreground md:grid-cols-[.7fr_1.3fr]">
-        <div className="border-b border-primary-foreground/20 p-5 md:border-b-0 md:border-r md:p-7"><p className="font-mono text-[9px]">ACTIVE NODE / {String(active + 1).padStart(2, "0")}</p><p className="mt-8 font-display text-2xl font-semibold uppercase text-apricot">{selected?.status}</p></div>
+        <div className="border-b border-primary-foreground/20 p-5 md:border-b-0 md:border-r md:p-7"><p className="font-mono text-xs">ACTIVE NODE / {String(active + 1).padStart(2, "0")}</p><p className="mt-8 font-display text-2xl font-semibold uppercase text-apricot">{selected?.status}</p></div>
         <p className="p-5 text-lg leading-relaxed md:p-7">{selected?.detail}</p>
       </div>
     </div>

@@ -24,7 +24,7 @@ export function SiteHeader() {
               key={link.label}
               to={link.to}
               activeProps={{ className: "text-coral" }}
-              className="font-mono text-[11px] font-semibold text-foreground transition-colors hover:text-coral"
+              className="font-mono text-xs font-semibold text-foreground transition-colors hover:text-coral"
             >
               {link.label}
             </Link>
@@ -33,14 +33,14 @@ export function SiteHeader() {
 
         <Link
           to="/contact"
-          className="justify-self-end border-b border-coral pb-1 font-mono text-[10px] font-bold text-foreground transition-colors hover:text-coral md:text-[11px]"
+          className="justify-self-end border-b border-coral pb-1 font-mono text-xs font-bold text-foreground transition-colors hover:text-coral md:text-xs"
         >
           BOOK A PILOT ↗
         </Link>
 
         <nav aria-label="Mobile navigation" className="col-span-2 flex gap-5 overflow-x-auto border-t border-border py-3 md:hidden">
           {links.map((link) => (
-            <Link key={link.label} to={link.to} className="shrink-0 font-mono text-[10px] font-semibold text-muted-foreground">
+            <Link key={link.label} to={link.to} className="shrink-0 font-mono text-xs font-semibold text-muted-foreground">
               {link.label}
             </Link>
           ))}
