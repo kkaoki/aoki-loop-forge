@@ -5,25 +5,25 @@ const process = [
   { stage: "Discover", day: "01", action: "Define the operational objective, proprietary logic, hardware context, and constraints that architecture must respect.", artifact: "ENGINEERING BRIEF" },
   { stage: "Observe", day: "03", action: "Trace data flows, platform dependencies, human decisions, and edge-device interactions across the existing ecosystem.", artifact: "ECOSYSTEM TRACE" },
   { stage: "Reduce", day: "06", action: "Remove redundant dependencies and isolate the essential state transitions before adding intelligence or infrastructure.", artifact: "SYSTEM BOUNDARIES" },
-  { stage: "Architect", day: "09", action: "Design API contracts, data models, deployment boundaries, permission gates, and deterministic recovery paths.", artifact: "ARCHITECTURE MODEL" },
-  { stage: "Prototype", day: "13", action: "Validate critical assumptions with an end-to-end proof spanning software, reasoning engines, or spatial interfaces as required.", artifact: "TECHNICAL PROOF" },
-  { stage: "Build", day: "17", action: "Engineer bespoke software, integrate enterprise platforms, and instrument private infrastructure for controlled operation.", artifact: "DEPLOYABLE ECOSYSTEM" },
-  { stage: "Prove", day: "25", action: "Evaluate outputs, failure recovery, and operational behavior against agreed acceptance criteria and representative edge cases.", artifact: "VALIDATION EVIDENCE" },
-  { stage: "Handoff", day: "30", action: "Transfer source, deployment controls, architecture documentation, and the knowledge to operate the ecosystem independently.", artifact: "CUSTOMER OWNERSHIP" },
+  { stage: "Architect", day: "10", action: "Design API contracts, data models, deployment boundaries, permission gates, and deterministic recovery paths.", artifact: "ARCHITECTURE MODEL" },
+  { stage: "Prototype", day: "14", action: "Validate critical assumptions with an end-to-end proof spanning software, reasoning engines, or spatial interfaces as required.", artifact: "TECHNICAL PROOF" },
+  { stage: "Build", day: "20", action: "Engineer bespoke software, integrate enterprise platforms, and instrument private infrastructure for controlled operation.", artifact: "DEPLOYABLE ECOSYSTEM" },
+  { stage: "Prove", day: "32", action: "Run one real workflow end to end, evaluating outputs, failure recovery, and operational behavior against agreed acceptance criteria.", artifact: "VALIDATION EVIDENCE" },
+  { stage: "Handoff", day: "45", action: "Your security team tests the system and reviews the evidence, then source, deployment controls, and operational knowledge transfer to you.", artifact: "CUSTOMER OWNERSHIP" },
 ];
 
-export const Route = createFileRoute("/how-it-works")({ head: () => ({ meta: [{ title: "The 30-Day Ecosystem Engineering Method — Aoki Labs" }, { name: "description", content: "Aoki Labs' eight-stage engineering method: trace enterprise complexity, architect private infrastructure, validate bespoke systems, and transfer ownership." }, { property: "og:title", content: "The 30-Day Ecosystem Engineering Method — Aoki Labs" }, { property: "og:description", content: "From engineering brief to customer-owned ecosystem: eight stages of architecture, prototyping, deployment, and validation." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }), component: Method });
+export const Route = createFileRoute("/how-it-works")({ head: () => ({ meta: [{ title: "The 45-Day Pilot Method — Aoki Labs" }, { name: "description", content: "Aoki Labs' eight-stage 45-day pilot: map the workflow, deploy private infrastructure inside your cloud, run one real workflow, and transfer ownership." }, { property: "og:title", content: "The 45-Day Pilot Method — Aoki Labs" }, { property: "og:description", content: "From engineering brief to customer-owned ecosystem: eight stages of architecture, deployment, validation, and handoff across 45 days." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }), component: Method });
 
 function Method() {
   return (
     <PageShell index="01" eyebrow="Engineering method / 01—08" title="Architect the unknown." intro="Complexity is the starting material. We trace the enterprise ecosystem, test novel interactions, and engineer private software and infrastructure around the operational reality—not a prebuilt template." accent="cobalt">
       <div className="mt-16 grid border border-border bg-cobalt text-primary-foreground md:grid-cols-[.75fr_1.25fr]">
         <div className="border-b border-primary-foreground/30 p-6 md:border-b-0 md:border-r md:p-8">
-          <p className="font-mono text-[9px] font-semibold">30-DAY EXIT PLAN</p>
+          <p className="font-mono text-[9px] font-semibold">45-DAY PILOT PLAN</p>
           <p className="mt-16 font-display text-4xl font-semibold uppercase leading-[.9] md:text-6xl">Built to run.<br /><span className="text-apricot">Designed to leave.</span></p>
         </div>
-        <div className="grid grid-cols-3 divide-x divide-primary-foreground/30">
-          {[{ label: "DISCOVER", range: "01—06" }, { label: "ENGINEER", range: "09—25" }, { label: "HANDOFF", range: "30" }].map((phase) => <div key={phase.label} className="flex min-h-48 flex-col justify-between p-4 md:p-6"><span className="font-mono text-[8px]">DAYS / {phase.range}</span><span className="font-display text-[clamp(12px,2vw,24px)] font-semibold uppercase">{phase.label}</span></div>)}
+        <div className="grid grid-cols-2 md:grid-cols-4">
+          {[{ label: "SCOPE AND ACCESS", range: "01—05" }, { label: "BUILD THE STACK", range: "06—20" }, { label: "CONNECT THE WORKFLOW", range: "21—32" }, { label: "SECURITY REVIEW", range: "33—45" }].map((phase) => <div key={phase.label} className="flex min-h-48 min-w-0 flex-col justify-between border-b border-r border-primary-foreground/30 p-3 md:border-b-0 md:p-4"><span className="font-mono text-[8px]">DAYS / {phase.range}</span><span className="break-words font-display text-[clamp(10px,0.95vw,12px)] font-semibold uppercase leading-[1.2]">{phase.label}</span></div>)}
         </div>
       </div>
 

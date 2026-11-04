@@ -35,3 +35,5 @@
 - [x] Build 02 ARCHITECTURE sovereign stack with animated connectors and four capability cards
 - [x] Add 03 CONTROL section reusing the shared access trace with ACCESS/EVIDENCE/EXIT rows
 - [x] Extract AccessTrace and reuse it on /security; delete the retired friction-matrix component
+
+- [x] Align /how-it-works with the 45-day pilot (day milestones, phase columns, metadata)
