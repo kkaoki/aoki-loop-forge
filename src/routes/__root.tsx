@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "../components/site-header";
 import { SystemNotFound } from "../components/system-not-found";
 import { CookieConsent } from "../components/cookie-consent";
+import { CursorFollower, RouteTransition, ScrollProgress } from "../components/motion";
 
 function NotFoundComponent() {
   return <SystemNotFound />;
@@ -102,9 +103,12 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <ScrollProgress />
       <SiteHeader />
       <Outlet />
       <CookieConsent />
+      <RouteTransition />
+      <CursorFollower />
     </QueryClientProvider>
   );
 }

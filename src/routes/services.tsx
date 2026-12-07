@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { PageShell } from "../components/page-shell";
 import { capabilities } from "../lib/capabilities";
+import { Kinetic, Reveal } from "../components/motion";
 
 const services = [
   ...capabilities.map((capability) => ({ ...capability, outcome: capability.copy })),
@@ -18,7 +19,7 @@ function Services() {
     <PageShell index="02" eyebrow="Engineering capabilities / 01—08" title="Engineer the ecosystem." intro="A creative-technology laboratory for complex enterprise operations. Four core engineering disciplines—extended through advanced interfaces, data architecture, reliability, and infrastructure handoff." accent="jade">
       <div className="mt-16 border-l border-t border-border">
         {services.map((service, index) => (
-          <article key={service.title} className="group grid min-h-48 border-b border-r border-border transition-colors hover:bg-jade md:grid-cols-[90px_1fr_1fr]">
+          <Reveal as="article" key={service.title} delay={Math.min(index * 0.04, 0.2)} className="group grid min-h-48 border-b border-r border-border transition-colors hover:bg-jade md:grid-cols-[90px_1fr_1fr]">
             <div className="flex items-start justify-between border-b border-border p-5 md:border-b-0 md:border-r">
               <span className="font-mono text-xs font-semibold">{String(index + 1).padStart(2, "0")}</span>
               <span className="font-mono text-xs transition-transform group-hover:rotate-45 md:hidden">↗</span>
@@ -31,7 +32,7 @@ function Services() {
               <p className="max-w-md text-sm leading-relaxed">{service.outcome}</p>
               <p className="font-mono text-xs font-semibold">OUTPUT / {service.signal}</p>
             </div>
-          </article>
+          </Reveal>
         ))}
       </div>
       <div className="mt-16 flex flex-col justify-between gap-8 border-t border-border pt-8 md:flex-row md:items-end">

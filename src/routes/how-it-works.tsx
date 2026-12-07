@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "../components/page-shell";
+import { Kinetic, Reveal } from "../components/motion";
 
 const process = [
   { stage: "Discover", action: "Define the workflow, the data it touches, and the constraints your security team requires.", artifact: "ENGINEERING BRIEF" },
@@ -29,17 +30,17 @@ function Method() {
 
       <ol className="mt-10 border-l border-t border-border">
         {process.map((item, index) => (
-          <li key={item.stage} className="group grid border-b border-r border-border transition-colors hover:bg-apricot md:grid-cols-[100px_.8fr_1.3fr_.8fr]">
+          <Reveal as="li" key={item.stage} delay={Math.min(index * 0.04, 0.2)} className="group grid border-b border-r border-border transition-colors hover:bg-apricot md:grid-cols-[100px_.8fr_1.3fr_.8fr]">
             <div className="border-b border-border p-5 md:border-b-0 md:border-r"><span className="font-mono text-xs font-semibold">0{index + 1}</span></div>
             <div className="border-b border-border p-5 md:border-b-0 md:border-r"><h2 className="break-words font-display text-2xl font-semibold uppercase md:text-3xl">{item.stage}</h2></div>
             <div className="border-b border-border p-5 md:border-b-0 md:border-r"><p className="max-w-md text-sm leading-relaxed">{item.action}</p></div>
             <div className="flex items-end p-5"><div><p className="font-mono text-xs text-muted-foreground">OUTPUT</p><p className="mt-3 font-mono text-xs font-semibold">{item.artifact}</p></div></div>
-          </li>
+          </Reveal>
         ))}
       </ol>
 
       <div className="mt-16 grid gap-8 border-t border-border pt-8 md:grid-cols-2">
-        <h2 className="font-display text-4xl font-semibold uppercase md:text-6xl">Confidence is an output.</h2>
+        <Kinetic as="h2" className="font-display text-4xl font-semibold uppercase md:text-6xl">Confidence is an output.</Kinetic>
         <p className="max-w-lg text-lg leading-relaxed">You own the architecture, understand the intelligence boundaries, and can operate, inspect, and extend the system without us. Handoff is not a closing meeting. It is the final engineering requirement.</p>
       </div>
     </PageShell>

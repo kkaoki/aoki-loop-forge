@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
+import { Kinetic, Reveal } from "./motion";
 
 export function PageShell({
   index,
@@ -32,10 +33,10 @@ export function PageShell({
         </aside>
         <div className="min-h-[65vh] min-w-0 px-5 py-12 md:px-10 md:py-20 lg:px-16">
           <p className="font-mono text-xs font-semibold uppercase text-muted-foreground">{eyebrow}</p>
-          <h1 className="mt-7 max-w-5xl break-words font-display text-5xl font-semibold uppercase leading-[0.82] text-foreground md:text-7xl xl:text-9xl">
+          <Kinetic as="h1" immediate delay={0.1} className="mt-7 max-w-5xl break-words font-display text-5xl font-semibold uppercase leading-[0.82] text-foreground md:text-7xl xl:text-9xl">
             {title}
-          </h1>
-          <p className="mt-10 max-w-2xl text-lg leading-relaxed text-foreground md:text-xl">{intro}</p>
+          </Kinetic>
+          <Reveal as="p" delay={0.35} y={18} className="mt-10 max-w-2xl text-lg leading-relaxed text-foreground md:text-xl">{intro}</Reveal>
           {children}
         </div>
       </section>
@@ -56,10 +57,10 @@ export function MetaGrid({ items }: { items: Array<{ label: string; value: strin
   return (
     <div className="mt-16 grid border-l border-t border-border sm:grid-cols-2 xl:grid-cols-3">
       {items.map((item) => (
-        <div key={item.label} className="min-h-32 border-b border-r border-border p-5">
+        <Reveal key={item.label} className="min-h-32 border-b border-r border-border p-5">
           <p className="font-mono text-xs font-semibold text-muted-foreground">{item.label}</p>
           <p className="mt-8 font-display text-xl font-semibold uppercase text-foreground">{item.value}</p>
-        </div>
+        </Reveal>
       ))}
     </div>
   );
